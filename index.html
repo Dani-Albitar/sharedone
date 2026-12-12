@@ -1,0 +1,2023 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090A08">
+  <title>ShareDone — نقل ملفات فوري بين أندرويد وويندوز وآيفون بدون إنترنت</title>
+  <meta name="description" content="تطبيق ShareDone الرسمي لنقل الصور والفيديوهات والمجلدات والملفات الضخمة مباشرة بين أندرويد وويندوز وآيفون عبر الواي فاي المحلي أو نقطة الاتصال — بدون إنترنت، بدون إعلانات، مع فاحص شبكة مدمج وتحقق SHA-256.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_SY">
+  <meta property="og:title" content="ShareDone — نقل ملفات فوري بين أندرويد وويندوز وآيفون بدون إنترنت">
+  <meta property="og:description" content="نقل ملفات محلي سريع وآمن بين أندرويد وويندوز وآيفون عبر الواي فاي أو نقطة الاتصال، دون استهلاك الإنترنت ودون رفع ملفاتك لأي خادم خارجي.">
+  <meta property="og:image" content="./assets/brand/sharedone-icon-512.png">
+  <link id="site-favicon" rel="icon" type="image/svg+xml" href="./assets/brand/favicon-dark.svg">
+  <link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon.png">
+  <script>
+    (function () {
+      try {
+        var savedTheme = window.localStorage.getItem('sharedone_site_theme');
+        var theme = savedTheme === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#F5F6F1' : '#090A08');
+        var fav = document.getElementById('site-favicon');
+        if (fav) fav.setAttribute('href', theme === 'light' ? './assets/brand/favicon-light.svg' : './assets/brand/favicon-dark.svg');
+        var savedLang = window.localStorage.getItem('sharedone_site_lang');
+        if (savedLang === 'en') {
+          document.documentElement.setAttribute('lang', 'en');
+          document.documentElement.setAttribute('dir', 'ltr');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">الانتقال إلى المحتوى الرئيسي</a>
+  <div id="site-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ======================================================================
+       1. Sticky Header
+       ====================================================================== -->
+  <header id="site-header" class="site-header">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#top" class="brand-lockup" aria-label="ShareDone — الصفحة الرئيسية" data-i18n-aria="brand.homeAria">
+          <img
+            class="brand-lockup__mark"
+            src="./assets/brand/logo-dark.svg"
+            data-brand-logo
+            alt=""
+            width="36"
+            height="36">
+          <span class="brand-lockup__text">
+            <bdi dir="ltr" class="brand-lockup__name latin-brand">Share<span class="brand-lockup__done">Done</span></bdi>
+            <span class="brand-lockup__sub" data-i18n="brand.sub">نقل ملفات بدون إنترنت</span>
+          </span>
+        </a>
+
+        <nav aria-label="التنقل الرئيسي" data-i18n-aria="nav.aria">
+          <ul class="nav-links">
+            <li><a href="#features" data-i18n="nav.features">المزايا</a></li>
+            <li><a href="#showcase" data-i18n="nav.showcase">الواجهات</a></li>
+            <li><a href="#how-it-works" data-i18n="nav.how">طريقة الاستخدام</a></li>
+            <li><a href="#troubleshooting" data-i18n="nav.trouble">حل المشاكل</a></li>
+            <li><a href="#download" data-i18n="nav.download">التحميل</a></li>
+            <li><a href="#faq" data-i18n="nav.faq">الأسئلة الشائعة</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            id="lang-toggle-nav"
+            type="button"
+            class="lang-toggle-btn"
+            data-lang-toggle
+            aria-label="Switch to English">
+            <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M3 12h18"/>
+              <path d="M12 3a14 14 0 0 1 0 18"/>
+              <path d="M12 3a14 14 0 0 0 0 18"/>
+            </svg>
+            <span data-lang-label>EN</span>
+          </button>
+
+          <button
+            id="theme-toggle-nav"
+            type="button"
+            class="theme-toggle-btn"
+            data-theme-toggle
+            aria-pressed="false"
+            aria-label="التبديل إلى الوضع الفاتح">
+            <svg class="theme-icon-sun icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2"/>
+              <path d="M12 20v2"/>
+              <path d="M4.93 4.93l1.41 1.41"/>
+              <path d="M17.66 17.66l1.41 1.41"/>
+              <path d="M2 12h2"/>
+              <path d="M20 12h2"/>
+              <path d="M6.34 17.66l-1.41 1.41"/>
+              <path d="M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg class="theme-icon-moon icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span data-theme-label>الوضع الفاتح</span>
+          </button>
+
+          <a href="#download" class="btn btn-primary btn-sm">
+            <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/>
+              <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+            </svg>
+            <span data-i18n="nav.downloadBtn">تحميل التطبيق</span>
+          </a>
+        </div>
+
+        <div class="nav-mobile-controls">
+          <button
+            id="lang-toggle-mobile"
+            type="button"
+            class="lang-toggle-btn lang-toggle-btn--compact"
+            data-lang-toggle
+            aria-label="Switch to English">
+            <span data-lang-label>EN</span>
+          </button>
+
+          <button
+            id="theme-toggle-mobile"
+            type="button"
+            class="theme-toggle-btn theme-toggle-btn--icon"
+            data-theme-toggle
+            aria-pressed="false"
+            aria-label="التبديل إلى الوضع الفاتح">
+            <svg class="theme-icon-sun icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2"/>
+              <path d="M12 20v2"/>
+              <path d="M4.93 4.93l1.41 1.41"/>
+              <path d="M17.66 17.66l1.41 1.41"/>
+              <path d="M2 12h2"/>
+              <path d="M20 12h2"/>
+              <path d="M6.34 17.66l-1.41 1.41"/>
+              <path d="M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg class="theme-icon-moon icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+
+          <button
+            id="nav-toggle"
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="فتح القائمة">
+            <svg id="nav-icon-menu" class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6.5" x2="20" y2="6.5"/>
+              <line x1="4" y1="12" x2="20" y2="12"/>
+              <line x1="4" y1="17.5" x2="20" y2="17.5"/>
+            </svg>
+            <svg id="nav-icon-close" class="icon-ltr" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18"/>
+              <line x1="18" y1="6" x2="6" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer" aria-label="قائمة الجوال" data-i18n-aria="nav.drawerAria">
+      <ul class="mobile-drawer__links">
+        <li><a href="#features" data-i18n="nav.features">المزايا</a></li>
+        <li><a href="#showcase" data-i18n="nav.showcase">الواجهات</a></li>
+        <li><a href="#how-it-works" data-i18n="nav.how">طريقة الاستخدام</a></li>
+        <li><a href="#security" data-i18n="nav.security">الأمان</a></li>
+        <li><a href="#download" data-i18n="nav.download">التحميل</a></li>
+        <li><a href="#troubleshooting" data-i18n="nav.trouble">حل المشاكل</a></li>
+        <li><a href="#faq" data-i18n="nav.faq">الأسئلة الشائعة</a></li>
+      </ul>
+      <div class="mobile-drawer__actions">
+        <div class="mobile-drawer__toggles">
+          <button
+            id="theme-toggle-drawer"
+            type="button"
+            class="theme-toggle-btn"
+            data-theme-toggle
+            aria-pressed="false"
+            aria-label="التبديل إلى الوضع الفاتح">
+            <svg class="theme-icon-sun icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2"/>
+              <path d="M12 20v2"/>
+              <path d="M4.93 4.93l1.41 1.41"/>
+              <path d="M17.66 17.66l1.41 1.41"/>
+              <path d="M2 12h2"/>
+              <path d="M20 12h2"/>
+              <path d="M6.34 17.66l-1.41 1.41"/>
+              <path d="M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg class="theme-icon-moon icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span data-theme-label>الوضع الفاتح</span>
+          </button>
+
+          <button
+            id="lang-toggle-drawer"
+            type="button"
+            class="lang-toggle-btn"
+            data-lang-toggle
+            aria-label="Switch to English">
+            <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M3 12h18"/>
+              <path d="M12 3a14 14 0 0 1 0 18"/>
+              <path d="M12 3a14 14 0 0 0 0 18"/>
+            </svg>
+            <span data-lang-label-long>English</span>
+          </button>
+        </div>
+
+        <a href="./downloads/ShareDone_1.0.0.apk" download="ShareDone_1.0.0.apk" data-download-link="android" class="btn btn-primary">
+          <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/>
+            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+          </svg>
+          <span data-i18n="cta.android">تحميل نسخة الأندرويد <bdi dir="ltr" class="latin-inline">APK</bdi></span>
+        </a>
+
+        <a href="./downloads/ShareDone_1.0.0_x64.exe" download="ShareDone_1.0.0_x64.exe" data-download-link="windows" class="btn btn-secondary">
+          <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="12" rx="2"/>
+            <path d="M8 20h8"/>
+            <path d="M12 16v4"/>
+          </svg>
+          <span data-i18n="cta.windows">تحميل نسخة الكمبيوتر <bdi dir="ltr" class="latin-inline">EXE</bdi></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         2. Hero Section
+         ==================================================================== -->
+    <section id="top" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="section-eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.eyebrow">نقل محلي مباشر عبر الواي فاي ونقطة الاتصال</span>
+            </div>
+
+            <h1 class="hero-title" data-i18n="hero.title">
+              نقل ملفات فوري بين
+              <span class="hero-title__accent">أندرويد وويندوز وآيفون</span>
+              — بدون إنترنت
+            </h1>
+
+            <p class="hero-subtitle" data-i18n="hero.subtitle">
+              أرسل الصور بجودتها الأصلية، الفيديوهات، المجلدات الكاملة، والملفات الضخمة مباشرة بين أجهزتك داخل نفس الشبكة أو عبر نقطة الاتصال؛ بحالة اتصال حقيقية، فاحص شبكة مدمج، ومن دون إنترنت أو حسابات أو إعلانات.
+            </p>
+
+            <div class="hero-ctas">
+              <a href="./downloads/ShareDone_1.0.0.apk" download="ShareDone_1.0.0.apk" data-download-link="android" class="btn btn-primary">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="6" y="3" width="12" height="18" rx="2.5"/>
+                  <path d="M10 18h4"/>
+                </svg>
+                <span data-i18n="cta.android">تحميل نسخة الأندرويد <bdi dir="ltr" class="latin-inline">APK</bdi></span>
+              </a>
+
+              <a href="./downloads/ShareDone_1.0.0_x64.exe" download="ShareDone_1.0.0_x64.exe" data-download-link="windows" class="btn btn-secondary">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="12" rx="2"/>
+                  <path d="M8 20h8"/>
+                  <path d="M12 16v4"/>
+                </svg>
+                <span data-i18n="cta.windows">تحميل نسخة الكمبيوتر <bdi dir="ltr" class="latin-inline">EXE</bdi></span>
+              </a>
+            </div>
+
+            <div class="hero-badges" aria-label="ملخص الإصدار" data-i18n-aria="hero.badgesAria">
+              <span class="hero-badge">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2l8 4.5v11L12 22l-8-4.5v-11L12 2z"/>
+                  <path d="M12 12l8-4.5M12 12v10M12 12L4 7.5"/>
+                </svg>
+                <span><span data-i18n="hero.badgeVersion">الإصدار</span> <bdi dir="ltr" class="latin-num" data-meta="version">1.0.0</bdi></span>
+              </span>
+
+              <span class="hero-badge">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                  <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                  <circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none"/>
+                </svg>
+                <span data-i18n="hero.badgeOffline">لا يستخدم الإنترنت</span>
+              </span>
+
+              <span class="hero-badge">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+                <span data-i18n="hero.badgeFree">مجاني وبدون إعلانات</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Dual-Device Real App Stage (Dynamically swaps Dark / Light with Theme) -->
+          <div class="hero-visual">
+            <div class="dual-device-stage">
+              <div class="desktop-frame">
+                <div class="desktop-frame__bar" aria-hidden="true">
+                  <span class="desktop-frame__dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </span>
+                  <span class="desktop-frame__title">ShareDone — Windows</span>
+                </div>
+                <button
+                  id="hero-desktop-zoom"
+                  type="button"
+                  class="showcase-zoom-trigger"
+                  data-lightbox-src="./assets/screens/desktop-dark-ar.png"
+                  data-lightbox-caption="واجهة ShareDone على الكمبيوتر وفاحص الشبكة — الوضع الداكن"
+                  aria-label="تكبير معاينة واجهة الكمبيوتر"
+                  data-i18n-aria="hero.zoomDesktop">
+                  <img
+                    id="hero-desktop-img"
+                    class="desktop-frame__screen"
+                    src="./assets/screens/desktop-dark-ar.png"
+                    alt="واجهة ShareDone على الكمبيوتر وفاحص الشبكة — الوضع الداكن"
+                    width="1360"
+                    height="860">
+                </button>
+              </div>
+
+              <div class="hero-phone-overlay">
+                <div class="phone-frame">
+                  <div class="phone-frame__bezel">
+                    <button
+                      id="hero-iphone-zoom"
+                      type="button"
+                      class="showcase-zoom-trigger"
+                      data-lightbox-src="./assets/screens/iphone-dark-ar.png"
+                      data-lightbox-caption="واجهة ShareDone على متصفح الآيفون — الوضع الداكن"
+                      aria-label="تكبير معاينة واجهة الآيفون"
+                      data-i18n-aria="hero.zoomIphone">
+                      <img
+                        id="hero-iphone-img"
+                        class="phone-frame__screen"
+                        src="./assets/screens/iphone-dark-ar.png"
+                        alt="واجهة ShareDone على متصفح الآيفون — الوضع الداكن"
+                        width="393"
+                        height="852">
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-visual-bar">
+              <span class="zoom-hint">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  <line x1="11" y1="8" x2="11" y2="14"/>
+                  <line x1="8" y1="11" x2="14" y2="11"/>
+                </svg>
+                <span data-i18n="hero.zoomHint">لقطات حقيقية من التطبيق — اضغط على أي شاشة للتكبير</span>
+              </span>
+
+              <button type="button" class="stage-theme-pill" data-theme-toggle aria-pressed="false" aria-label="التبديل إلى الوضع الفاتح">
+                <svg class="theme-icon-sun icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4"/>
+                  <path d="M12 2v2"/>
+                  <path d="M12 20v2"/>
+                  <path d="M4.93 4.93l1.41 1.41"/>
+                  <path d="M17.66 17.66l1.41 1.41"/>
+                  <path d="M2 12h2"/>
+                  <path d="M20 12h2"/>
+                  <path d="M6.34 17.66l-1.41 1.41"/>
+                  <path d="M19.07 4.93l-1.41 1.41"/>
+                </svg>
+                <svg class="theme-icon-moon icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <span data-theme-label>الوضع الفاتح</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. 4 Pillars Band
+         ==================================================================== -->
+    <section class="pillars-band" aria-label="الركائز الأساسية لتطبيق ShareDone" data-i18n-aria="pillars.aria">
+      <div class="container">
+        <div class="pillars-grid">
+          <div class="pillar-item">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="pillar-title" data-i18n="pillars.1.title">حالة اتصال حقيقية ونقل متوازٍ</h2>
+              <p class="pillar-desc" data-i18n="pillars.1.desc">تحقّق حيّ من وصول الجهاز قبل الإرسال، وقنوات نقل متوازية مع تأكيد وصول فعلي لكل ملف واستئناف تلقائي.</p>
+            </div>
+          </div>
+
+          <div class="pillar-item">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="2" y1="2" x2="22" y2="22"/>
+                <path d="M8.5 16.5a5 5 0 0 1 7 0"/>
+                <path d="M2 8.82a15 15 0 0 1 4.17-2.65"/>
+                <path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/>
+                <path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/>
+                <path d="M5 13a10 10 0 0 1 5.24-2.76"/>
+                <circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="pillar-title" data-i18n="pillars.2.title">عمل محلي بدون إنترنت</h2>
+              <p class="pillar-desc" data-i18n="pillars.2.desc">اتصال مباشر عبر الواي فاي المحلي أو نقطة الاتصال من الهاتف أو الكمبيوتر حتى عند انقطاع الإنترنت بالكامل.</p>
+            </div>
+          </div>
+
+          <div class="pillar-item">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="pillar-title" data-i18n="pillars.3.title">اقتران آمن وفحص <bdi dir="ltr" class="latin-inline">SHA-256</bdi></h2>
+              <p class="pillar-desc" data-i18n="pillars.3.desc">رمز اقتران يتجدد تلقائياً وموافقة برمز <bdi dir="ltr" class="latin-inline">PIN</bdi>، مع تحقق فوري لسلامة كل جزء أثناء النقل.</p>
+            </div>
+          </div>
+
+          <div class="pillar-item">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="13" height="10" rx="2"/>
+                <path d="M6 18h5"/>
+                <rect x="15" y="9" width="7" height="12" rx="1.8"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="pillar-title" data-i18n="pillars.4.title">أندرويد وويندوز وآيفون</h2>
+              <p class="pillar-desc" data-i18n="pillars.4.desc">تطبيق أصلي لأندرويد وبرنامج محمول لويندوز، مع شاشة رمزي <bdi dir="ltr" class="latin-inline">QR</bdi> فورية لمتصفح الآيفون والآيباد دون تثبيت.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. Features Bento Grid (#features)
+         ==================================================================== -->
+    <section id="features" class="section-canvas">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="features.eyebrow">مزايا مصمّمة للاستخدام اليومي</span>
+          </div>
+          <h2 class="section-title" data-i18n="features.title">اعتمادية حقيقية على شبكتك المحلية من دون تعقيد</h2>
+          <p class="section-lead" data-i18n="features.lead">
+            صُمّم <bdi dir="ltr" class="latin-inline">ShareDone</bdi> لينقل ملفاتك الكبيرة ومجلداتك بين الهاتف والكمبيوتر والآيفون بوضوح وثبات، مع فاحص شبكة مدمج يكتشف العوائق قبل بدء الإرسال.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-card--span-7 bento-card--featured">
+            <div class="bento-card__top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"/>
+                  <path d="M13 6l6 6-6 6"/>
+                  <path d="M5 6h5"/>
+                  <path d="M5 18h5"/>
+                </svg>
+              </div>
+              <span class="bento-index latin-num">01</span>
+            </div>
+            <h3 class="bento-title" data-i18n="features.1.title">نقل متوازٍ وتحقق فوري مع استئناف تلقائي</h3>
+            <p class="bento-desc" data-i18n="features.1.desc">
+              يعمل النقل عبر قنوات متوازية متكيفة مع الشبكة، مع فحص <bdi dir="ltr" class="latin-inline">SHA-256</bdi> لكل جزء أثناء الإرسال دون قراءة إضافية للملف، واستئناف تلقائي عند عودة الواي فاي وتأكيد وصول حقيقي لكل ملف.
+            </p>
+            <div class="chip-row">
+              <span class="feature-chip feature-chip--accent" data-i18n="features.1.c1">قنوات متوازية</span>
+              <span class="feature-chip" data-i18n="features.1.c2">استئناف تلقائي</span>
+              <span class="feature-chip" data-i18n="features.1.c3">حساب الوقت المتبقي</span>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--span-5">
+            <div class="bento-card__top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 7a2 2 0 0 1 2-2h4.6a2 2 0 0 1 1.4.6l1.4 1.4H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+                </svg>
+              </div>
+              <span class="bento-index latin-num">02</span>
+            </div>
+            <h3 class="bento-title" data-i18n="features.2.title">مجلدات كاملة وملفات تتجاوز <bdi dir="ltr" class="latin-num">4 GB</bdi></h3>
+            <p class="bento-desc" data-i18n="features.2.desc">
+              انقل مجلدات مشاريعك ومئات الصور دفعة واحدة مع الحفاظ على بنية المجلدات الفرعية وجودة الملفات الأصلية؛ وتظهر الصور والفيديوهات المستلمة على أندرويد مباشرة في المعرض.
+            </p>
+            <div class="chip-row">
+              <span class="feature-chip" data-i18n="features.2.c1">حفظ هيكل المجلد</span>
+              <span class="feature-chip latin-num">&gt; 4 GB</span>
+              <span class="feature-chip" data-i18n="features.2.c3">ظهور فوري في المعرض</span>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--span-5">
+            <div class="bento-card__top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="2.5" width="12" height="19" rx="3"/>
+                  <path d="M10.5 6h3"/>
+                  <path d="M9.5 13l2 2 3.5-4"/>
+                </svg>
+              </div>
+              <span class="bento-index latin-num">03</span>
+            </div>
+            <h3 class="bento-title" data-i18n="features.3.title">آيفون وآيباد بشاشة واحدة ورمزي <bdi dir="ltr" class="latin-inline">QR</bdi></h3>
+            <p class="bento-desc" data-i18n="features.3.desc">
+              شاشة واحدة تعرض رمز الانضمام لنقطة الاتصال ورمز فتح <bdi dir="ltr" class="latin-inline">ShareDone</bdi> معاً دون نقرات بين الخطوتين؛ يفتح مباشرة في <bdi dir="ltr" class="latin-inline">Safari</bdi> مع زر «حفظ في الصور» وتنزيل <bdi dir="ltr" class="latin-inline">ZIP</bdi>.
+            </p>
+            <div class="chip-row">
+              <span class="feature-chip feature-chip--accent" data-i18n="features.3.c1">رمزا <bdi dir="ltr" class="latin-inline">QR</bdi> بشاشة واحدة</span>
+              <span class="feature-chip" data-i18n="features.3.c2">حفظ في الصور</span>
+              <span class="feature-chip" data-i18n="features.3.c3">بدون تثبيت تطبيق</span>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--span-7">
+            <div class="bento-card__top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                </svg>
+              </div>
+              <span class="bento-index latin-num">04</span>
+            </div>
+            <h3 class="bento-title" data-i18n="features.4.title">استلام في الخلفية وفاحص شبكة مدمج</h3>
+            <p class="bento-desc" data-i18n="features.4.desc">
+              يستقبل هاتف أندرويد ملفاتك من الكمبيوتر حتى عند الخروج للشاشة الرئيسية أو في الخلفية مع إشعار تقدم حيّ، بينما يكتشف فاحص الشبكة وجود <bdi dir="ltr" class="latin-inline">VPN</bdi> أو حظر جدار الحماية ويقدّم حلاً بضغطة واحدة.
+            </p>
+            <div class="chip-row">
+              <span class="feature-chip feature-chip--accent" data-i18n="features.4.c1">استلام في الخلفية</span>
+              <span class="feature-chip" data-i18n="features.4.c2">فاحص <bdi dir="ltr" class="latin-inline">VPN</bdi> والشبكة</span>
+              <span class="feature-chip" data-i18n="features.4.c3">اختبار السرعة المدمج</span>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--span-6">
+            <div class="bento-card__top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"/>
+                </svg>
+              </div>
+              <span class="bento-index latin-num">05</span>
+            </div>
+            <h3 class="bento-title" data-i18n="features.5.title">مشاركة التطبيق مباشرة عبر البلوتوث</h3>
+            <p class="bento-desc" data-i18n="features.5.desc">
+              إذا لم يكن <bdi dir="ltr" class="latin-inline">ShareDone</bdi> مثبّتاً لدى صديقك ولم يتوفر إنترنت، استخدم زر «مشاركة التطبيق» لإرسال ملف <bdi dir="ltr" class="latin-inline">APK</bdi> الرسمي مباشرة من هاتفك عبر البلوتوث أو عبر رابط محلي.
+            </p>
+            <div class="chip-row">
+              <span class="feature-chip" data-i18n="features.5.c1">مشاركة التطبيق</span>
+              <span class="feature-chip" data-i18n="features.5.c2">إرسال عبر البلوتوث</span>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--span-6">
+            <div class="bento-card__top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>
+                  <line x1="9" y1="9" x2="15" y2="15"/>
+                  <line x1="15" y1="9" x2="9" y2="15"/>
+                </svg>
+              </div>
+              <span class="bento-index latin-num">06</span>
+            </div>
+            <h3 class="bento-title" data-i18n="features.6.title">صفر تتبّع · صفر إعلانات · صفر سحابة</h3>
+            <p class="bento-desc" data-i18n="features.6.desc">
+              لا يتطلب إنشاء حساب أو تسجيل دخول، ولا يرسل أي بيانات تحليلية أو إعلانية إلى الإنترنت. جميع اتصالاتك محصورة داخل شبكتك المحلية أو نقطة الاتصال الخاصة بك فقط.
+            </p>
+            <div class="chip-row">
+              <span class="feature-chip feature-chip--accent" data-i18n="features.6.c1">بدون إعلانات</span>
+              <span class="feature-chip" data-i18n="features.6.c2">بدون حسابات</span>
+              <span class="feature-chip" data-i18n="features.6.c3">اتصال محلي حصراً</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. Interactive App Showcase (#showcase)
+         ==================================================================== -->
+    <section id="showcase" class="section-surface">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="showcase.eyebrow">معاينة حيّة بدقة عالية</span>
+          </div>
+          <h2 class="section-title" data-i18n="showcase.title">واجهات حقيقية من داخل <bdi dir="ltr" class="latin-inline">ShareDone</bdi></h2>
+          <p class="section-lead" data-i18n="showcase.lead">
+            تصفّح شاشة الكمبيوتر وفاحص الشبكة، شاشة رمزي <bdi dir="ltr" class="latin-inline">QR</bdi> للآيفون، متصفح الآيفون، وإعدادات اختبار السرعة وتقرير التشخيص بالوضعين الداكن والفاتح. اضغط على أي شاشة للتكبير.
+          </p>
+        </div>
+
+        <div class="tab-bar" role="tablist" aria-label="تصنيفات واجهات التطبيق" data-i18n-aria="showcase.tabsAria">
+          <button
+            type="button"
+            role="tab"
+            id="showcase-tab-desktop"
+            class="tab-btn"
+            data-showcase="desktop"
+            aria-selected="true"
+            aria-controls="showcase-panel-desktop"
+            tabindex="0">
+            <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="12" rx="2"/>
+              <path d="M8 20h8"/>
+              <path d="M12 16v4"/>
+            </svg>
+            <span data-i18n="showcase.tabDesktop">الكمبيوتر (ويندوز)</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            id="showcase-tab-iphone"
+            class="tab-btn"
+            data-showcase="iphone"
+            aria-selected="false"
+            aria-controls="showcase-panel-iphone"
+            tabindex="-1">
+            <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="2.5" width="12" height="19" rx="3"/>
+              <path d="M10.5 18h3"/>
+            </svg>
+            <span data-i18n="showcase.tabIphone">الآيفون (بدون تطبيق)</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            id="showcase-tab-settings"
+            class="tab-btn"
+            data-showcase="settings"
+            aria-selected="false"
+            aria-controls="showcase-panel-settings"
+            tabindex="-1">
+            <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+            <span data-i18n="showcase.tabSettings">الاقتران والتشخيص</span>
+          </button>
+        </div>
+
+        <!-- Showcase Panel 1: Desktop (Windows) -->
+        <div
+          id="showcase-panel-desktop"
+          class="showcase-panel is-active"
+          role="tabpanel"
+          tabindex="0"
+          aria-labelledby="showcase-tab-desktop"
+          data-showcase-panel="desktop">
+          <div class="showcase-info">
+            <span class="showcase-tag" data-i18n="showcase.d.tag">واجهة الكمبيوتر — ويندوز</span>
+            <h3 data-i18n="showcase.d.title">فاحص شبكة حيّ وحالة جاهزية دقيقة مع سحب وإفلات مباشر</h3>
+            <p data-i18n="showcase.d.desc">
+              تعرض الشاشة الرئيسية حالة الجاهزية الحقيقية وتنبّهك فوراً عند وجود <bdi dir="ltr" class="latin-inline">VPN</bdi> أو مانع في جدار الحماية مع زر «إعادة الفحص»، وتتيح سحب الملفات والمجلدات أو إرسال نص مباشر للأجهزة الموثوقة.
+            </p>
+            <ul class="showcase-bullets">
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="showcase.d.b1">فحص مستمر لحالة الاتصال الحقيقية — لا يظهر «متصل» ولا «تم الإرسال» إلا بعد التحقق الفعلي.</span>
+              </li>
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="showcase.d.b2">بطاقة فاحص الشبكة المدمج لكشف <bdi dir="ltr" class="latin-inline">VPN</bdi> وجدار الحماية قبل بدء الإرسال.</span>
+              </li>
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="showcase.d.b3">دعم كامل للوضعين الداكن والفاتح وللغتين العربية والإنجليزية.</span>
+              </li>
+            </ul>
+
+            <div
+              class="variant-toggle"
+              role="group"
+              aria-label="تبديل مظهر شاشة الكمبيوتر"
+              data-i18n-aria="showcase.d.variantAria"
+              data-variant-group
+              data-theme-sync="screen"
+              data-variant-target="img-showcase-desktop"
+              data-variant-zoom="zoom-showcase-desktop">
+              <button
+                type="button"
+                class="variant-btn is-active"
+                aria-pressed="true"
+                data-variant-mode="dark"
+                data-variant-src="./assets/screens/desktop-dark-ar.png"
+                data-variant-caption-ar="واجهة ShareDone للكمبيوتر وفاحص الشبكة — الوضع الداكن"
+                data-variant-caption-en="ShareDone Desktop UI & Network Doctor — Dark Mode"
+                data-i18n="common.darkMode">
+                الوضع الداكن
+              </button>
+              <button
+                type="button"
+                class="variant-btn"
+                aria-pressed="false"
+                data-variant-mode="light"
+                data-variant-src="./assets/screens/desktop-light-ar.png"
+                data-variant-caption-ar="واجهة ShareDone للكمبيوتر وفاحص الشبكة — الوضع الفاتح"
+                data-variant-caption-en="ShareDone Desktop UI & Network Doctor — Light Mode"
+                data-i18n="common.lightMode">
+                الوضع الفاتح
+              </button>
+            </div>
+          </div>
+
+          <div class="showcase-visual">
+            <button
+              id="zoom-showcase-desktop"
+              type="button"
+              class="showcase-zoom-trigger"
+              data-lightbox-src="./assets/screens/desktop-dark-ar.png"
+              data-lightbox-caption="واجهة ShareDone للكمبيوتر وفاحص الشبكة — الوضع الداكن"
+              aria-label="تكبير لقطة شاشة الكمبيوتر"
+              data-i18n-aria="showcase.zoomBtn">
+              <div class="showcase-desktop-frame">
+                <img
+                  id="img-showcase-desktop"
+                  src="./assets/screens/desktop-dark-ar.png"
+                  alt="واجهة ShareDone للكمبيوتر وفاحص الشبكة — الوضع الداكن"
+                  width="1360"
+                  height="860">
+              </div>
+            </button>
+            <span class="zoom-hint">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <line x1="11" y1="8" x2="11" y2="14"/>
+                <line x1="8" y1="11" x2="14" y2="11"/>
+              </svg>
+              <span data-i18n="showcase.zoomHint">اضغط على الشاشة للتكبير</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Showcase Panel 2: iPhone (Zero-Install Browser) -->
+        <div
+          id="showcase-panel-iphone"
+          class="showcase-panel"
+          role="tabpanel"
+          tabindex="0"
+          aria-labelledby="showcase-tab-iphone"
+          data-showcase-panel="iphone"
+          hidden>
+          <div class="showcase-info">
+            <span class="showcase-tag" data-i18n="showcase.i.tag">متصفح الآيفون والآيباد — دون تطبيق</span>
+            <h3 data-i18n="showcase.i.title">إرسال بجودة أصلية و«حفظ في الصور» بلمسة واحدة</h3>
+            <p data-i18n="showcase.i.desc">
+              يفتح الآيفون والآيباد واجهة <bdi dir="ltr" class="latin-inline">ShareDone</bdi> المحلية مباشرة في <bdi dir="ltr" class="latin-inline">Safari</bdi> عبر نقطة الاتصال أو نفس الشبكة، دون متجر تطبيقات ومن دون إنترنت.
+            </p>
+            <ul class="showcase-bullets">
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="showcase.i.b1">أزرار مباشرة لإرسال «صور وفيديو» أو «ملفات» أو «إرسال نص» مع إرشاد الحفاظ على الجودة الأصلية.</span>
+              </li>
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="showcase.i.b2">زر «حفظ في الصور» للصور والفيديوهات المستلمة وزر «تنزيل الكل (<bdi dir="ltr" class="latin-inline">ZIP</bdi>)» للمجموعات.</span>
+              </li>
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="showcase.i.b3">مؤشر اتصال حيّ يوضح انقطاع الجلسة أو انتهاء صلاحية الرمز بوضوح دون تجمّد.</span>
+              </li>
+            </ul>
+
+            <div
+              class="variant-toggle"
+              role="group"
+              aria-label="تبديل مظهر شاشة الآيفون"
+              data-i18n-aria="showcase.i.variantAria"
+              data-variant-group
+              data-theme-sync="screen"
+              data-variant-target="img-showcase-iphone"
+              data-variant-zoom="zoom-showcase-iphone">
+              <button
+                type="button"
+                class="variant-btn is-active"
+                aria-pressed="true"
+                data-variant-mode="dark"
+                data-variant-src="./assets/screens/iphone-dark-ar.png"
+                data-variant-caption-ar="واجهة ShareDone على متصفح الآيفون — الوضع الداكن"
+                data-variant-caption-en="ShareDone iPhone Safari Client — Dark Mode"
+                data-i18n="common.darkMode">
+                الوضع الداكن
+              </button>
+              <button
+                type="button"
+                class="variant-btn"
+                aria-pressed="false"
+                data-variant-mode="light"
+                data-variant-src="./assets/screens/iphone-light-ar.png"
+                data-variant-caption-ar="واجهة ShareDone على متصفح الآيفون — الوضع الفاتح"
+                data-variant-caption-en="ShareDone iPhone Safari Client — Light Mode"
+                data-i18n="common.lightMode">
+                الوضع الفاتح
+              </button>
+            </div>
+          </div>
+
+          <div class="showcase-visual">
+            <button
+              id="zoom-showcase-iphone"
+              type="button"
+              class="showcase-zoom-trigger"
+              data-lightbox-src="./assets/screens/iphone-dark-ar.png"
+              data-lightbox-caption="واجهة ShareDone على متصفح الآيفون — الوضع الداكن"
+              aria-label="تكبير لقطة شاشة الآيفون"
+              data-i18n-aria="showcase.zoomBtn">
+              <div class="showcase-phone-frame">
+                <img
+                  id="img-showcase-iphone"
+                  src="./assets/screens/iphone-dark-ar.png"
+                  alt="واجهة ShareDone على متصفح الآيفون — الوضع الداكن"
+                  width="393"
+                  height="852">
+              </div>
+            </button>
+            <span class="zoom-hint">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <line x1="11" y1="8" x2="11" y2="14"/>
+                <line x1="8" y1="11" x2="14" y2="11"/>
+              </svg>
+              <span data-i18n="showcase.zoomHint">اضغط على الشاشة للتكبير</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Showcase Panel 3: Pairing, Speed Test & Diagnostics (Theme-Synced 3 Screens) -->
+        <div
+          id="showcase-panel-settings"
+          class="showcase-panel"
+          role="tabpanel"
+          tabindex="0"
+          aria-labelledby="showcase-tab-settings"
+          data-showcase-panel="settings"
+          hidden>
+          <div class="showcase-info">
+            <span class="showcase-tag" data-i18n="showcase.s.tag">الاقتران، السرعة، والتشخيص</span>
+            <h3 data-i18n="showcase.s.title">ربط الآيفون برمزي <bdi dir="ltr" class="latin-inline">QR</bdi> واختبار السرعة وتقرير التشخيص</h3>
+            <p data-i18n="showcase.s.desc">
+              تعرض شاشة الآيفون رمزي <bdi dir="ltr" class="latin-inline">QR</bdi> مرقّمين مع اسم الشبكة وكلمة المرور ونطاق <bdi dir="ltr" class="latin-inline">5 GHz</bdi> معاً في شاشة واحدة، بينما تضم الإعدادات «اختبار السرعة» وتصدير «تقرير التشخيص» وضبط جدار الحماية بضغطة واحدة.
+            </p>
+            <ul class="showcase-bullets">
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="showcase.s.b1">رمزا <bdi dir="ltr" class="latin-inline">QR</bdi> معاً للآيفون: ① الانضمام للشبكة و ② فتح <bdi dir="ltr" class="latin-inline">ShareDone</bdi> مع تجديد تلقائي للرمز.</span>
+              </li>
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="showcase.s.b2">قسم «التشخيص والسرعة» لقياس سرعة النقل الفعلية وتصدير تقرير تشخيص آمن دون أي رموز.</span>
+              </li>
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="showcase.s.b3">وضع نقطة الاتصال التلقائي على ويندوز وزر «اسمح لجدار الحماية» للشبكات الخاصة والعامة.</span>
+              </li>
+            </ul>
+
+            <div
+              class="variant-toggle"
+              role="group"
+              aria-label="اختيار لقطة من الاقتران والإعدادات"
+              data-i18n-aria="showcase.s.variantAria"
+              data-variant-group
+              data-theme-sync="pair"
+              data-variant-target="img-showcase-settings"
+              data-variant-zoom="zoom-showcase-settings"
+              data-variant-frame="frame-showcase-settings">
+              <button
+                type="button"
+                class="variant-btn is-active"
+                aria-pressed="true"
+                data-variant-frame-type="desktop"
+                data-variant-dark="./assets/screens/desktop-iphone-2qr-dark.png"
+                data-variant-light="./assets/screens/desktop-iphone-2qr-light.png"
+                data-variant-caption-ar="شاشة ربط الآيفون برمزي QR مرقّمين ونطاق 5 GHz"
+                data-variant-caption-en="One-Screen iPhone 2-QR Pairing with 5 GHz Hotspot Info"
+                data-i18n="showcase.s.v1">
+                رمزا <bdi dir="ltr" class="latin-inline">QR</bdi> للآيفون
+              </button>
+              <button
+                type="button"
+                class="variant-btn"
+                aria-pressed="false"
+                data-variant-frame-type="desktop"
+                data-variant-dark="./assets/screens/desktop-settings-dark.png"
+                data-variant-light="./assets/screens/desktop-settings-light.png"
+                data-variant-caption-ar="إعدادات الكمبيوتر: اختبار السرعة، تقرير التشخيص، وجدار الحماية"
+                data-variant-caption-en="Desktop Settings: Speed Test, Diagnostic Report & Firewall"
+                data-i18n="showcase.s.v2">
+                الإعدادات والسرعة
+              </button>
+              <button
+                type="button"
+                class="variant-btn"
+                aria-pressed="false"
+                data-variant-frame-type="phone"
+                data-variant-dark="./assets/screens/iphone-settings-dark.png"
+                data-variant-light="./assets/screens/iphone-settings-light.png"
+                data-variant-caption-ar="إعدادات متصفح الآيفون وبطاقة عن التطبيق"
+                data-variant-caption-en="iPhone Safari Client Settings & About Card"
+                data-i18n="showcase.s.v3">
+                إعدادات الآيفون
+              </button>
+            </div>
+          </div>
+
+          <div class="showcase-visual">
+            <button
+              id="zoom-showcase-settings"
+              type="button"
+              class="showcase-zoom-trigger"
+              data-lightbox-src="./assets/screens/desktop-iphone-2qr-dark.png"
+              data-lightbox-caption="شاشة ربط الآيفون برمزي QR مرقّمين ونطاق 5 GHz"
+              aria-label="تكبير لقطة الاقتران والإعدادات"
+              data-i18n-aria="showcase.zoomBtn">
+              <div id="frame-showcase-settings" class="showcase-desktop-frame">
+                <img
+                  id="img-showcase-settings"
+                  src="./assets/screens/desktop-iphone-2qr-dark.png"
+                  alt="شاشة ربط الآيفون برمزي QR مرقّمين ونطاق 5 GHz"
+                  width="1360"
+                  height="860">
+              </div>
+            </button>
+            <span class="zoom-hint">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <line x1="11" y1="8" x2="11" y2="14"/>
+                <line x1="8" y1="11" x2="14" y2="11"/>
+              </svg>
+              <span data-i18n="showcase.zoomHint">اضغط على الشاشة للتكبير</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. Interactive How-to-Use Guide (#how-it-works — 4 Scenario Tabs)
+         ==================================================================== -->
+    <section id="how-it-works" class="section-canvas">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="guide.eyebrow">دليل التشغيل السريع</span>
+          </div>
+          <h2 class="section-title" data-i18n="guide.title">طريقة الاستخدام بين جميع أجهزتك</h2>
+          <p class="section-lead" data-i18n="guide.lead">
+            اختر زوج الأجهزة الذي تريد النقل بينه لترى الخطوات الثلاث المباشرة — عبر نفس شبكة الواي فاي أو عبر نقطة الاتصال من الهاتف أو الكمبيوتر بدون إنترنت.
+          </p>
+        </div>
+
+        <div class="guide-tabs" role="tablist" aria-label="سيناريوهات النقل بين الأجهزة" data-i18n-aria="guide.tabsAria">
+          <button
+            type="button"
+            role="tab"
+            id="guide-tab-ap"
+            class="guide-tab"
+            data-guide="android-pc"
+            aria-selected="true"
+            aria-controls="guide-panel-ap"
+            tabindex="0">
+            <span data-i18n="guide.tabAP">أندرويد ↔ كمبيوتر</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            id="guide-tab-aa"
+            class="guide-tab"
+            data-guide="android-android"
+            aria-selected="false"
+            aria-controls="guide-panel-aa"
+            tabindex="-1">
+            <span data-i18n="guide.tabAA">أندرويد ↔ أندرويد</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            id="guide-tab-ip"
+            class="guide-tab"
+            data-guide="iphone-hotspot"
+            aria-selected="false"
+            aria-controls="guide-panel-ip"
+            tabindex="-1">
+            <span data-i18n="guide.tabIP">آيفون عبر نقطة اتصال الموبايل أو الكمبيوتر</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            id="guide-tab-pp"
+            class="guide-tab"
+            data-guide="pc-pc"
+            aria-selected="false"
+            aria-controls="guide-panel-pp"
+            tabindex="-1">
+            <span data-i18n="guide.tabPP">كمبيوتر ↔ كمبيوتر</span>
+          </button>
+        </div>
+
+        <!-- Scenario 1: Android <-> PC -->
+        <div
+          id="guide-panel-ap"
+          class="guide-panel is-active"
+          role="tabpanel"
+          tabindex="0"
+          aria-labelledby="guide-tab-ap"
+          data-guide-panel="android-pc">
+          <ol class="steps-grid">
+            <li class="step-card">
+              <div class="step-card__head">
+                <span class="step-card__num latin-num">01</span>
+                <span class="step-card__icon" aria-hidden="true">
+                  <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="12" rx="2"/>
+                    <path d="M8 20h8"/>
+                    <path d="M12 16v4"/>
+                  </svg>
+                </span>
+              </div>
+              <h3 class="step-card__title" data-i18n="guide.ap.1.t">شغّل <bdi dir="ltr" class="latin-inline">ShareDone</bdi> واضغط «إضافة جهاز»</h3>
+              <p class="step-card__desc" data-i18n="guide.ap.1.d">
+                افتح <bdi dir="ltr" class="mono-code">ShareDone_1.0.0_x64.exe</bdi> على ويندوز؛ يتحقق فاحص الشبكة من الجاهزية تلقائياً ويفتح نقطة اتصال الكمبيوتر عند عدم توفر شبكة، ثم يعرض رمز <bdi dir="ltr" class="latin-inline">QR</bdi> يتجدد تلقائياً ورمز اقتران قصيراً <bdi dir="ltr" class="mono-code">XXXX-XXXX</bdi>.
+              </p>
+            </li>
+
+            <li class="step-card">
+              <div class="step-card__head">
+                <span class="step-card__num latin-num">02</span>
+                <span class="step-card__icon" aria-hidden="true">
+                  <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <path d="M14 14h3v3h-3z"/>
+                    <path d="M20 14v7h-6"/>
+                  </svg>
+                </span>
+              </div>
+              <h3 class="step-card__title" data-i18n="guide.ap.2.t">امسح الرمز أو أدخل <bdi dir="ltr" class="mono-code">XXXX-XXXX</bdi></h3>
+              <p class="step-card__desc" data-i18n="guide.ap.2.d">
+                على هاتف أندرويد اختر «اتصال بالكمبيوتر» وامسح رمز <bdi dir="ltr" class="latin-inline">QR</bdi> أو اكتب الرمز القصير؛ يكتمل التوثيق ثنائي الاتجاه تلقائياً ويُحفظ الجهازان في «الأجهزة الموثوقة» مع تحديث عنوان الشبكة تلقائياً عند تغيّره.
+              </p>
+            </li>
+
+            <li class="step-card">
+              <div class="step-card__head">
+                <span class="step-card__num latin-num">03</span>
+                <span class="step-card__icon" aria-hidden="true">
+                  <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="17 1 21 5 17 9"/>
+                    <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                    <polyline points="7 23 3 19 7 15"/>
+                    <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                  </svg>
+                </span>
+              </div>
+              <h3 class="step-card__title" data-i18n="guide.ap.3.t">نقل بالاتجاهين واستلام حتى في الخلفية</h3>
+              <p class="step-card__desc" data-i18n="guide.ap.3.d">
+                اسحب الملفات والمجلدات على الكمبيوتر لتصل إلى هاتفك حتى لو كان على الشاشة الرئيسية أو في الخلفية مع إشعار تقدم حيّ، أو أرسل من هاتفك مباشرة إلى الكمبيوتر مع تأكيد دقيق لعدد الملفات الواصلة.
+              </p>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Scenario 2: Android <-> Android -->
+        <div
+          id="guide-panel-aa"
+          class="guide-panel"
+          role="tabpanel"
+          tabindex="0"
+          aria-labelledby="guide-tab-aa"
+          data-guide-panel="android-android"
+          hidden>
+          <ol class="steps-grid">
+            <li class="step-card">
+              <div class="step-card__head">
+                <span class="step-card__num latin-num">01</span>
+                <span class="step-card__icon" aria-hidden="true">
+                  <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                    <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                    <circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none"/>
+                  </svg>
+                </span>
+              </div>
+              <h3 class="step-card__title" data-i18n="guide.aa.1.t">اضغط «استلام» لفتح نقطة الاتصال فوراً</h3>
+              <p class="step-card__desc" data-i18n="guide.aa.1.d">
+                على الهاتف المستلم اضغط «استلام»؛ يفحص التطبيق جاهزية الواي فاي والأذونات ونقطة الاتصال العادية تلقائياً، ثم يفتح نقطة اتصال محلية فورية ويعرض رمز <bdi dir="ltr" class="latin-inline">QR</bdi> جاهزاً للمسح دون راوتر أو إنترنت.
+              </p>
+            </li>
+
+            <li class="step-card">
+              <div class="step-card__head">
+                <span class="step-card__num latin-num">02</span>
+                <span class="step-card__icon" aria-hidden="true">
+                  <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <path d="M14 14h3v3h-3z"/>
+                    <path d="M20 14v7h-6"/>
+                  </svg>
+                </span>
+              </div>
+              <h3 class="step-card__title" data-i18n="guide.aa.2.t">اضغط «إرسال» ووافق على نافذة الاتصال</h3>
+              <p class="step-card__desc" data-i18n="guide.aa.2.d">
+                على الهاتف المُرسِل يفتح زر «إرسال» الكاميرا فوراً لمسح الرمز؛ وعند ظهور نافذة النظام للانضمام للشبكة (<bdi dir="ltr" class="latin-inline">WifiNetworkSpecifier</bdi>) اضغط «اتصال» ليتم الربط المباشر خلال ثوانٍ.
+              </p>
+            </li>
+
+            <li class="step-card">
+              <div class="step-card__head">
+                <span class="step-card__num latin-num">03</span>
+                <span class="step-card__icon" aria-hidden="true">
+                  <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 2L11 13"/>
+                    <path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+                  </svg>
+                </span>
+              </div>
+              <h3 class="step-card__title" data-i18n="guide.aa.3.t">أرسل الصور والمجلدات بأقصى سرعة</h3>
+              <p class="step-card__desc" data-i18n="guide.aa.3.d">
+                اختر الصور والفيديوهات والمجلدات واضغط «إرسال» — ينتقل كل ملف عبر قنوات متوازية، وتُحفظ الصور والفيديوهات مباشرة في المعرض تحت ألبوم <bdi dir="ltr" class="latin-inline">ShareDone</bdi> مع استمرار خدمة الخلفية بثبات.
+              </p>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Scenario 3: iPhone & iPad via Phone or PC Hotspot -->
+        <div
+          id="guide-panel-ip"
+          class="guide-panel"
+          role="tabpanel"
+          tabindex="0"
+          aria-labelledby="guide-tab-ip"
+          data-guide-panel="iphone-hotspot"
+          hidden>
+          <ol class="steps-grid">
+            <li class="step-card">
+              <div class="step-card__head">
+                <span class="step-card__num latin-num">01</span>
+                <span class="step-card__icon" aria-hidden="true">
+                  <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6" y="2.5" width="12" height="19" rx="3"/>
+                    <path d="M10.5 18h3"/>
+                  </svg>
+                </span>
+              </div>
+              <h3 class="step-card__title" data-i18n="guide.ip.1.t">افتح «آيفون وآيباد» لظهور رمزي <bdi dir="ltr" class="latin-inline">QR</bdi> معاً</h3>
+              <p class="step-card__desc" data-i18n="guide.ip.1.d">
+                من هاتف أندرويد أو الكمبيوتر اختر «آيفون وآيباد»؛ يفتح <bdi dir="ltr" class="latin-inline">ShareDone</bdi> نقطة اتصال ويعرض <strong>شاشة واحدة برمزي <bdi dir="ltr" class="latin-inline">QR</bdi> مرقّمين</strong> (مع خيار «نفس الشبكة» إذا كان الجهازان على نفس الواي فاي).
+              </p>
+            </li>
+
+            <li class="step-card">
+              <div class="step-card__head">
+                <span class="step-card__num latin-num">02</span>
+                <span class="step-card__icon" aria-hidden="true">
+                  <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                    <circle cx="12" cy="13" r="4"/>
+                  </svg>
+                </span>
+              </div>
+              <h3 class="step-card__title" data-i18n="guide.ip.2.t">امسح ① للانضمام للشبكة ثم ② لفتح <bdi dir="ltr" class="latin-inline">ShareDone</bdi></h3>
+              <p class="step-card__desc" data-i18n="guide.ip.2.d">
+                بكاميرا الآيفون امسح <strong>الرمز ①</strong> للانضمام لنقطة الاتصال، ثم امسح <strong>الرمز ②</strong> فوراً دون أي نقرة بين الخطوتين ليفتح التطبيق في <bdi dir="ltr" class="latin-inline">Safari</bdi> من دون تثبيت (مع إظهار اسم الشبكة وكلمة المرور للإدخال اليدوي).
+              </p>
+            </li>
+
+            <li class="step-card">
+              <div class="step-card__head">
+                <span class="step-card__num latin-num">03</span>
+                <span class="step-card__icon" aria-hidden="true">
+                  <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="3"/>
+                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                    <path d="M21 15l-5-5L5 21"/>
+                  </svg>
+                </span>
+              </div>
+              <h3 class="step-card__title" data-i18n="guide.ip.3.t">أرسل بجودة أصلية واحفظ في الصور</h3>
+              <p class="step-card__desc" data-i18n="guide.ip.3.d">
+                أرسل الصور والفيديوهات والملفات من الآيفون بجودتها الأصلية، وعند الاستلام اضغط «حفظ في الصور» بلمسة واحدة أو «تنزيل الكل (<bdi dir="ltr" class="latin-inline">ZIP</bdi>)» لحفظ مجموعة ملفات دفعة واحدة.
+              </p>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Scenario 4: PC <-> PC -->
+        <div
+          id="guide-panel-pp"
+          class="guide-panel"
+          role="tabpanel"
+          tabindex="0"
+          aria-labelledby="guide-tab-pp"
+          data-guide-panel="pc-pc"
+          hidden>
+          <ol class="steps-grid">
+            <li class="step-card">
+              <div class="step-card__head">
+                <span class="step-card__num latin-num">01</span>
+                <span class="step-card__icon" aria-hidden="true">
+                  <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="9" height="8" rx="1.5"/>
+                    <rect x="13" y="12" width="9" height="8" rx="1.5"/>
+                    <path d="M11 8h4a2 2 0 0 1 2 2v2"/>
+                  </svg>
+                </span>
+              </div>
+              <h3 class="step-card__title" data-i18n="guide.pp.1.t">شغّل النسخة المحمولة على الكمبيوترين</h3>
+              <p class="step-card__desc" data-i18n="guide.pp.1.d">
+                افتح <bdi dir="ltr" class="mono-code">ShareDone_1.0.0_x64.exe</bdi> على الجهازين المتصلين بنفس الواي فاي أو كابل الشبكة (<bdi dir="ltr" class="latin-inline">LAN</bdi>)، أو عبر نقطة اتصال أحد الجهازين بدون راوتر.
+              </p>
+            </li>
+
+            <li class="step-card">
+              <div class="step-card__head">
+                <span class="step-card__num latin-num">02</span>
+                <span class="step-card__icon" aria-hidden="true">
+                  <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                  </svg>
+                </span>
+              </div>
+              <h3 class="step-card__title" data-i18n="guide.pp.2.t">اقترن برمز <bdi dir="ltr" class="mono-code">XXXX-XXXX</bdi> أو الرادار القريب</h3>
+              <p class="step-card__desc" data-i18n="guide.pp.2.d">
+                أدخل رمز الاقتران القصير من <bdi dir="ltr" class="latin-num">8</bdi> محارف من نافذة «إضافة جهاز → كمبيوتر»، أو اختر الكمبيوتر المقابل من رادار «أجهزة قريبة» وأكّد الموافقة برمز <bdi dir="ltr" class="latin-inline">PIN</bdi> من <bdi dir="ltr" class="latin-num">4</bdi> أرقام.
+              </p>
+            </li>
+
+            <li class="step-card">
+              <div class="step-card__head">
+                <span class="step-card__num latin-num">03</span>
+                <span class="step-card__icon" aria-hidden="true">
+                  <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 7a2 2 0 0 1 2-2h4.6a2 2 0 0 1 1.4.6l1.4 1.4H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+                    <path d="M12 11v6"/>
+                    <path d="M9 14l3-3 3 3"/>
+                  </svg>
+                </span>
+              </div>
+              <h3 class="step-card__title" data-i18n="guide.pp.3.t">اسحب المجلدات الضخمة وأفلتها</h3>
+              <p class="step-card__desc" data-i18n="guide.pp.3.d">
+                اسحب ملفاتك أو مجلداتك مباشرة إلى النافذة لتنتقل بكتابة متوازية حقيقية على ويندوز مع تحقق <bdi dir="ltr" class="latin-inline">SHA-256</bdi> تلقائي واستكمال فوري عند أي انقطاع.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. Security & Trust Architecture (#security)
+         ==================================================================== -->
+    <section id="security" class="section-surface">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="sec.eyebrow">معمارية أمان محلية</span>
+          </div>
+          <h2 class="section-title" data-i18n="sec.title">حماية صارمة لملفاتك على كل شبكة</h2>
+          <p class="section-lead" data-i18n="sec.lead">
+            حتى على شبكات الواي فاي المشتركة في المكتب أو الجامعة، لا يستطيع أي جهاز غير مصرّح له الوصول إلى ملفاتك أو إرسال ملفات دون موافقتك الصريحة.
+          </p>
+        </div>
+
+        <div class="security-grid">
+          <article class="security-card">
+            <div class="security-card__icon" aria-hidden="true">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                <path d="M14 14h3v3h-3z"/>
+                <path d="M20 14v7h-6"/>
+              </svg>
+            </div>
+            <div class="security-card__body">
+              <span class="security-card__badge latin-num">128-bit Auto-Refresh Token</span>
+              <h3 class="security-card__title" data-i18n="sec.1.t">رمز اقتران عشوائي يتجدد تلقائياً</h3>
+              <p class="security-card__desc" data-i18n="sec.1.d">
+                يولّد التطبيق رمز <bdi dir="ltr" class="latin-inline">QR</bdi> محمياً برمز اقتران عشوائي بطول <bdi dir="ltr" class="latin-num">128-bit</bdi> يُستهلك عند أول ربط ويتجدد تلقائياً قبل انتهاء صلاحيته حتى لا ينتهي الرمز بصمت أثناء المسح.
+              </p>
+            </div>
+          </article>
+
+          <article class="security-card">
+            <div class="security-card__icon" aria-hidden="true">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="11" width="14" height="10" rx="2"/>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                <circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <div class="security-card__body">
+              <span class="security-card__badge" data-i18n="sec.2.badge">موافقة <bdi dir="ltr" class="latin-num">4-Digit PIN</bdi></span>
+              <h3 class="security-card__title" data-i18n="sec.2.t">رمز تأكيد للأجهزة غير الموثوقة</h3>
+              <p class="security-card__desc" data-i18n="sec.2.d">
+                أي جهاز جديد يحاول الاتصال أو إرسال ملفات يعرض لك رمز <bdi dir="ltr" class="latin-inline">PIN</bdi> من <bdi dir="ltr" class="latin-num">4</bdi> أرقام للموافقة اليدوية قبل بدء النقل، مع حصر الاتصال بالشبكات الخاصة فقط.
+              </p>
+            </div>
+          </article>
+
+          <article class="security-card">
+            <div class="security-card__icon" aria-hidden="true">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+                <path d="M9 4v16"/>
+                <path d="M13 10h5"/>
+                <path d="M13 14h3"/>
+              </svg>
+            </div>
+            <div class="security-card__body">
+              <span class="security-card__badge" data-i18n="sec.3.badge">عزل الجلسة وتوقيع الرادار</span>
+              <h3 class="security-card__title" data-i18n="sec.3.t">عزل الجلسات وتوثيق تحديثات العنوان</h3>
+              <p class="security-card__desc" data-i18n="sec.3.d">
+                كل جلسة معزولة ولا تكشف أي ملفات خارج ما تختاره للإرسال، وتُوثّق تحديثات عنوان <bdi dir="ltr" class="latin-inline">IP</bdi> للأجهزة الموثوقة بتوقيع <bdi dir="ltr" class="latin-inline">HMAC</bdi> لمنع أي انتحال على الشبكة.
+              </p>
+            </div>
+          </article>
+
+          <article class="security-card">
+            <div class="security-card__icon" aria-hidden="true">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <div class="security-card__body">
+              <span class="security-card__badge latin-inline">Chunk SHA-256 Verified</span>
+              <h3 class="security-card__title" data-i18n="sec.4.t">فحص سلامة الملفات تلقائياً</h3>
+              <p class="security-card__desc" data-i18n="sec.4.d">
+                يتحقق <bdi dir="ltr" class="latin-inline">ShareDone</bdi> من مطابقة بصمة <bdi dir="ltr" class="latin-inline">SHA-256</bdi> لكل جزء أثناء النقل وعند الاكتمال — خصوصاً بعد الإيقاف المؤقت والمتابعة — لضمان وصول ملفاتك سليمة تماماً.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. Dual Download & Installation Section (#download)
+         ==================================================================== -->
+    <section id="download" class="section-canvas">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="dl.eyebrow">التحميل الرسمي المباشر</span>
+          </div>
+          <h2 class="section-title" data-i18n="dl.title">حمّل <bdi dir="ltr" class="latin-inline">ShareDone</bdi> الإصدار <bdi dir="ltr" class="latin-num" data-meta="version">1.0.0</bdi></h2>
+          <p class="section-lead" data-i18n="dl.lead">
+            نسخ رسمية موقّعة ومفحوصة جاهزة للتحميل المباشر من هذا الموقع دون تحويلات خارجية أو إعلانات. للآيفون والآيباد لا تحتاج إلى تحميل أي تطبيق — امسح رمزي <bdi dir="ltr" class="latin-inline">QR</bdi> مباشرة من الكمبيوتر أو أندرويد.
+          </p>
+        </div>
+
+        <div class="download-cards-grid">
+          <!-- Android Download Card -->
+          <article class="download-card">
+            <div class="download-card__head">
+              <div class="platform-icon-box" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="3" width="12" height="18" rx="2.5"/>
+                  <path d="M10 18h4"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="download-card__title" data-i18n="dl.android.title">أندرويد (<bdi dir="ltr" class="latin-inline">Android</bdi>)</h3>
+                <p class="download-card__filename mono-code" data-android="fileName">ShareDone_1.0.0.apk</p>
+              </div>
+            </div>
+
+            <div class="specs-row">
+              <div class="spec-box">
+                <span class="spec-box__label" data-i18n="dl.specVersion">الإصدار</span>
+                <span class="spec-box__value latin-num" data-meta="version">1.0.0</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-box__label" data-i18n="dl.specCompat">التوافق</span>
+                <span class="spec-box__value latin-inline" data-android="minOs">Android 5.0 - 15</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-box__label" data-i18n="dl.specSize">الحجم</span>
+                <span class="spec-box__value latin-num" data-android="sizeLabel">2.62 MB</span>
+              </div>
+            </div>
+
+            <div class="download-card__trust">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+              <span data-i18n="dl.android.trust">نسخة رسمية موقّعة <bdi dir="ltr" class="latin-inline">RSA-4096</bdi> · <bdi dir="ltr" class="latin-num">Build 10001</bdi></span>
+            </div>
+
+            <div class="sha-bar">
+              <div class="sha-bar__meta">
+                <span class="sha-bar__label" data-i18n="dl.shaLabel">بصمة التحقق <bdi dir="ltr" class="latin-inline">SHA-256</bdi></span>
+                <bdi dir="ltr" class="sha-bar__hash mono-code" data-android="sha256" title="48122f33eabefa0632a670f8f7f6c6a7ac7bbe92da9b1f626df7496de81356e8">48122f33eabe…496de81356e8</bdi>
+              </div>
+              <button
+                type="button"
+                class="copy-sha-btn"
+                data-copy-sha="android"
+                data-sha-full="48122f33eabefa0632a670f8f7f6c6a7ac7bbe92da9b1f626df7496de81356e8"
+                aria-disabled="false"
+                aria-label="نسخ بصمة SHA-256 لنسخة الأندرويد"
+                data-i18n-aria="dl.android.copyAria">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span data-copy-label data-i18n="common.copy">نسخ</span>
+              </button>
+            </div>
+
+            <a
+              href="./downloads/ShareDone_1.0.0.apk"
+              download="ShareDone_1.0.0.apk"
+              data-download-link="android"
+              class="btn btn-primary download-card__cta">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/>
+                <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+              </svg>
+              <span data-i18n="cta.android">تحميل نسخة الأندرويد <bdi dir="ltr" class="latin-inline">APK</bdi></span>
+            </a>
+          </article>
+
+          <!-- Windows Download Card -->
+          <article class="download-card">
+            <div class="download-card__head">
+              <div class="platform-icon-box" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="12" rx="2"/>
+                  <path d="M8 20h8"/>
+                  <path d="M12 16v4"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="download-card__title" data-i18n="dl.windows.title">ويندوز (<bdi dir="ltr" class="latin-inline">Windows</bdi>)</h3>
+                <p class="download-card__filename mono-code" data-windows="fileName">ShareDone_1.0.0_x64.exe</p>
+              </div>
+            </div>
+
+            <div class="specs-row">
+              <div class="spec-box">
+                <span class="spec-box__label" data-i18n="dl.specVersion">الإصدار</span>
+                <span class="spec-box__value latin-num" data-meta="version">1.0.0</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-box__label" data-i18n="dl.specCompat">التوافق</span>
+                <span class="spec-box__value latin-inline" data-windows="minOs">Windows 7 SP1 - 11 (x64)</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-box__label" data-i18n="dl.specSize">الحجم</span>
+                <span class="spec-box__value latin-num" data-windows="sizeLabel">7.72 MB</span>
+              </div>
+            </div>
+
+            <div class="download-card__trust">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+              <span data-i18n="dl.windows.trust">ملف محمول واحد · مفحوص بـ <bdi dir="ltr" class="latin-inline">Microsoft Defender</bdi> (<bdi dir="ltr" class="latin-num">0</bdi> تهديدات)</span>
+            </div>
+
+            <div class="sha-bar">
+              <div class="sha-bar__meta">
+                <span class="sha-bar__label" data-i18n="dl.shaLabel">بصمة التحقق <bdi dir="ltr" class="latin-inline">SHA-256</bdi></span>
+                <bdi dir="ltr" class="sha-bar__hash mono-code" data-windows="sha256" title="40e29f2807d041973537f228efdb6808f732e8de2a1b3aaaa592237b8c20aff6">40e29f2807d0…237b8c20aff6</bdi>
+              </div>
+              <button
+                type="button"
+                class="copy-sha-btn"
+                data-copy-sha="windows"
+                data-sha-full="40e29f2807d041973537f228efdb6808f732e8de2a1b3aaaa592237b8c20aff6"
+                aria-disabled="false"
+                aria-label="نسخ بصمة SHA-256 لنسخة ويندوز"
+                data-i18n-aria="dl.windows.copyAria">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span data-copy-label data-i18n="common.copy">نسخ</span>
+              </button>
+            </div>
+
+            <a
+              href="./downloads/ShareDone_1.0.0_x64.exe"
+              download="ShareDone_1.0.0_x64.exe"
+              data-download-link="windows"
+              class="btn btn-primary download-card__cta">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/>
+                <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+              </svg>
+              <span data-i18n="cta.windows">تحميل نسخة الكمبيوتر <bdi dir="ltr" class="latin-inline">EXE</bdi></span>
+            </a>
+          </article>
+        </div>
+
+        <!-- Step-by-Step Installation Guides -->
+        <div class="install-guides-grid">
+          <div class="install-guide-card">
+            <h3 class="install-guide-card__title" data-i18n="install.android.title">خطوات التثبيت على أندرويد (<bdi dir="ltr" class="latin-inline">APK</bdi>)</h3>
+            <ol class="install-steps-list">
+              <li>
+                <span class="install-step-num latin-num">1</span>
+                <span data-i18n="install.android.s1">افتح ملف <bdi dir="ltr" class="mono-code">ShareDone_1.0.0.apk</bdi> بعد التنزيل، وفعّل «السماح من هذا المصدر» لمرة واحدة إذا طلب النظام ذلك.</span>
+              </li>
+              <li>
+                <span class="install-step-num latin-num">2</span>
+                <span data-i18n="install.android.s2">اضغط <strong>تثبيت</strong> ثم افتح التطبيق وامنحه الأذونات المطلوبة مرة واحدة في شاشة التهيئة الأولى لبدء الإرسال والاستلام فوراً.</span>
+              </li>
+            </ol>
+            <div class="install-callout">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <circle cx="12" cy="17" r="0.8" fill="currentColor" stroke="none"/>
+              </svg>
+              <span data-i18n="install.android.note"><strong>ملاحظة التحديث:</strong> يثبّت التحديث مباشرة فوق نسخة <bdi dir="ltr" class="latin-num">1.0.0</bdi> الرسمية بنفس التوقيع. أما إذا كانت لديك نسخة تجريبية أقدم، فاحذفها مرة واحدة قبل التثبيت.</span>
+            </div>
+          </div>
+
+          <div class="install-guide-card">
+            <h3 class="install-guide-card__title" data-i18n="install.windows.title">خطوات التشغيل على ويندوز (<bdi dir="ltr" class="latin-inline">Portable EXE</bdi>)</h3>
+            <ol class="install-steps-list">
+              <li>
+                <span class="install-step-num latin-num">1</span>
+                <span data-i18n="install.windows.s1">البرنامج محمول (<bdi dir="ltr" class="latin-inline">Portable</bdi>) ويعمل مباشرة بنقرة مزدوجة من دون معالج تثبيت — ضعه على سطح المكتب أو في أي مجلد تفضله.</span>
+              </li>
+              <li>
+                <span class="install-step-num latin-num">2</span>
+                <span data-i18n="install.windows.s2">إذا ظهرت رسالة <bdi dir="ltr" class="latin-inline">Windows SmartScreen</bdi>، اضغط <strong>معلومات إضافية</strong> (<bdi dir="ltr" class="latin-inline">More info</bdi>) ثم <strong>التشغيل على أي حال</strong> (<bdi dir="ltr" class="latin-inline">Run anyway</bdi>).</span>
+              </li>
+            </ol>
+            <div class="install-callout">
+              <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>
+                <path d="M12 8v4"/>
+                <circle cx="12" cy="16" r="0.8" fill="currentColor" stroke="none"/>
+              </svg>
+              <span data-i18n="install.windows.note"><strong>جدار حماية ويندوز:</strong> عند أول تشغيل أو من الإعدادات، اضغط <strong>اسمح لجدار الحماية</strong> ليضيف التطبيق قواعد الشبكات الخاصة والعامة تلقائياً عبر نافذة موافقة واحدة.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8.5. Troubleshooting & Diagnostic Support (#troubleshooting)
+         ==================================================================== -->
+    <section id="troubleshooting" class="section-surface">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="trouble.eyebrow">حلول واضحة وهادئة</span>
+          </div>
+          <h2 class="section-title" data-i18n="trouble.title">حل المشاكل الشائعة على الشبكة</h2>
+          <p class="section-lead" data-i18n="trouble.lead">
+            يتضمن <bdi dir="ltr" class="latin-inline">ShareDone</bdi> فاحص شبكة مدمجاً يخبرك بالسبب الدقيق عند تعذّر الاتصال. وهذه هي الخطوات السريعة لأكثر الحالات شيوعاً على الأجهزة الحقيقية.
+          </p>
+        </div>
+
+        <div class="trouble-grid">
+          <!-- Card 1: VPN -->
+          <article class="trouble-card">
+            <div class="trouble-card__head">
+              <div class="trouble-card__icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>
+                  <path d="M12 8v4"/>
+                  <circle cx="12" cy="15.5" r="0.9" fill="currentColor" stroke="none"/>
+                </svg>
+              </div>
+              <span class="trouble-card__badge" data-i18n="trouble.vpn.badge">فاحص الشبكة المدمج</span>
+            </div>
+            <h3 class="trouble-card__title" data-i18n="trouble.vpn.title">إيقاف الـ <bdi dir="ltr" class="latin-inline">VPN</bdi> مؤقتاً للنقل المحلي</h3>
+            <p class="trouble-card__desc" data-i18n="trouble.vpn.desc">
+              برامج الـ <bdi dir="ltr" class="latin-inline">VPN</bdi> قد تحوّل حركة الشبكة المحلية عبر نفق خارجي وتمنع رؤية الأجهزة القريبة. يربط <bdi dir="ltr" class="latin-inline">ShareDone</bdi> اتصاله مباشرة ببطاقة الواي فاي ويكشف الـ <bdi dir="ltr" class="latin-inline">VPN</bdi> تلقائياً على أندرويد وويندوز.
+            </p>
+            <ul class="trouble-card__list">
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="trouble.vpn.l1">أوقف الـ <bdi dir="ltr" class="latin-inline">VPN</bdi> مؤقتاً أثناء النقل المحلي، أو فعّل خيار «السماح بالشبكة المحلية <bdi dir="ltr" class="latin-inline">(LAN)</bdi>» في تطبيق الـ <bdi dir="ltr" class="latin-inline">VPN</bdi>.</span>
+              </li>
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="trouble.vpn.l2">اضغط زر «إعادة الفحص» في بطاقة فاحص الشبكة للتأكد من اختفاء التحذير فوراً.</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Card 2: Windows Firewall -->
+          <article class="trouble-card">
+            <div class="trouble-card__head">
+              <div class="trouble-card__icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2"/>
+                  <path d="M3 10h18"/>
+                  <path d="M9 10v10"/>
+                  <path d="M15 4v6"/>
+                </svg>
+              </div>
+              <span class="trouble-card__badge latin-num">TCP 53517 · UDP 53518</span>
+            </div>
+            <h3 class="trouble-card__title" data-i18n="trouble.fw.title">جدار حماية ويندوز (<bdi dir="ltr" class="latin-inline">Firewall</bdi>)</h3>
+            <p class="trouble-card__desc" data-i18n="trouble.fw.desc">
+              قد يمنع جدار حماية ويندوز اتصال الهاتف بالكمبيوتر بصمت، خصوصاً عندما يتعامل النظام مع نقطة الاتصال كشبكة «عامة». يوفّر <bdi dir="ltr" class="latin-inline">ShareDone</bdi> سماحاً تلقائياً عبر نافذة موافقة واحدة.
+            </p>
+            <ul class="trouble-card__list">
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="trouble.fw.l1">اضغط «اسمح لجدار الحماية» من البطاقة الأولى أو من الإعدادات ليُسمح للتطبيق على الشبكات الخاصة والعامة معاً.</span>
+              </li>
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="trouble.fw.l2">تغطي القاعدة منفذ النقل <bdi dir="ltr" class="latin-num">TCP 53517</bdi> ورادار الاكتشاف القريب <bdi dir="ltr" class="latin-num">UDP 53518</bdi>.</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Card 3: Hotspot & Samsung Battery -->
+          <article class="trouble-card">
+            <div class="trouble-card__head">
+              <div class="trouble-card__icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                  <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                  <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+                  <circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none"/>
+                </svg>
+              </div>
+              <span class="trouble-card__badge" data-i18n="trouble.hs.badge">نقطة الاتصال والبطارية</span>
+            </div>
+            <h3 class="trouble-card__title" data-i18n="trouble.hs.title">نقطة الاتصال وتوفير البطارية في سامسونج</h3>
+            <p class="trouble-card__desc" data-i18n="trouble.hs.desc">
+              يعالج التطبيق حالات نقطة الاتصال تلقائياً على الهاتف والكمبيوتر، كما يساعدك على منع إيقاف الخدمة في الخلفية على هواتف سامسونج وغيرها.
+            </p>
+            <ul class="trouble-card__list">
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="trouble.hs.l1"><strong>على الهاتف:</strong> أطفئ «نقطة الاتصال العادية» في إعدادات النظام قبل فتح نقطة اتصال <bdi dir="ltr" class="latin-inline">ShareDone</bdi>.</span>
+              </li>
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="trouble.hs.l2"><strong>على ويندوز بدون إنترنت:</strong> ينتقل التطبيق تلقائياً للبديل المحلي ويُبقي نقطة الاتصال نشطة طوال شاشة الربط.</span>
+              </li>
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="trouble.hs.l3"><strong>توفير البطارية (سامسونج):</strong> أضف <bdi dir="ltr" class="latin-inline">ShareDone</bdi> إلى «تطبيقات لا تدخل في وضع السكون أبداً» لضمان الاستلام في الخلفية.</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Card 4: Speed & 2.4GHz vs 5GHz -->
+          <article class="trouble-card">
+            <div class="trouble-card__head">
+              <div class="trouble-card__icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 14l4-4"/>
+                  <path d="M3.34 19a10 10 0 1 1 17.32 0"/>
+                  <circle cx="12" cy="14" r="1.5"/>
+                </svg>
+              </div>
+              <span class="trouble-card__badge" data-i18n="trouble.spd.badge">اختبار السرعة المدمج</span>
+            </div>
+            <h3 class="trouble-card__title" data-i18n="trouble.spd.title">سرعة النقل ونطاق <bdi dir="ltr" class="latin-num">2.4 GHz</bdi> مقابل <bdi dir="ltr" class="latin-num">5 GHz</bdi></h3>
+            <p class="trouble-card__desc" data-i18n="trouble.spd.desc">
+              تتحدد سرعة النقل الفعلية فيزيائياً بنطاق إشارة الواي فاي وقرب الجهازين. قد تمنع شبكات الضيوف أو المكاتب (<bdi dir="ltr" class="latin-inline">Client Isolation</bdi>) اتصال الأجهزة ببعضها — عندها استخدم «نقطة الاتصال» بضغطة واحدة.
+            </p>
+            <ul class="trouble-card__list">
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="trouble.spd.l1">نطاق <bdi dir="ltr" class="latin-num">2.4 GHz</bdi> يحدّ السرعة فيزيائياً عادةً بين <bdi dir="ltr" class="latin-num">3–8 MB/s</bdi>، بينما يمنح نطاق <bdi dir="ltr" class="latin-num">5 GHz</bdi> سرعات أعلى بكثير.</span>
+              </li>
+              <li>
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="trouble.spd.l2">افتح <strong>الإعدادات ← اختبار السرعة</strong> لقياس سرعة الرابط الفعلية ومعرفة النطاق النشط وسرعة الإشارة.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Card 5: Diagnostic Report Export via WhatsApp -->
+        <div class="trouble-diag-card">
+          <div class="trouble-diag-card__info">
+            <div class="trouble-diag-card__meta">
+              <span class="trouble-card__badge" data-i18n="trouble.diag.badge">تقرير التشخيص</span>
+              <span class="feature-chip" data-i18n="trouble.diag.privacy">خالٍ تماماً من الرموز ومحتوى الملفات</span>
+            </div>
+            <h3 class="trouble-diag-card__title" data-i18n="trouble.diag.title">هل ما زالت المشكلة مستمرة؟ صدّر «تقرير التشخيص» وأرسله عبر واتساب</h3>
+            <p class="trouble-diag-card__desc" data-i18n="trouble.diag.desc">
+              يتضمن التقرير فقط رقم الإصدار، نظام التشغيل، نتائج فاحص الشبكة، وآخر السجلات التقنية ورموز الأخطاء — <strong>دون أي رموز اقتران أو أسماء ومحتويات ملفاتك الشخصية</strong>.
+            </p>
+            <ol class="trouble-diag-card__steps">
+              <li>
+                <span class="trouble-diag-card__num latin-num">1</span>
+                <span data-i18n="trouble.diag.s1">افتح <strong>الإعدادات ← التشخيص والسرعة ← تقرير التشخيص</strong> على أندرويد أو ويندوز.</span>
+              </li>
+              <li>
+                <span class="trouble-diag-card__num latin-num">2</span>
+                <span data-i18n="trouble.diag.s2">احفظ أو شارك ملف التقرير المُصدَّر بضغطة واحدة.</span>
+              </li>
+              <li>
+                <span class="trouble-diag-card__num latin-num">3</span>
+                <span data-i18n="trouble.diag.s3">أرسله مباشرة إلى المطوّر عبر واتساب مع وصف موجز للحالة لنحلّها معك بسرعة.</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="trouble-diag-card__action">
+            <h4 class="trouble-diag-card__action-title" data-i18n="trouble.diag.actionTitle">إرسال تقرير التشخيص عبر واتساب</h4>
+            <p class="trouble-diag-card__action-sub" data-i18n="trouble.diag.actionSub">
+              دعم مباشر من المطوّر داني هيثم البيطار — أرفق ملف تقرير التشخيص في المحادثة.
+            </p>
+            <a
+              href="https://wa.me/963997804468"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp"
+              aria-label="إرسال تقرير التشخيص عبر واتساب على الرقم +963 997 804 468"
+              data-i18n-aria="trouble.diag.waAria">
+              <span class="wa-main">
+                <span class="wa-badge" aria-hidden="true">
+                  <svg class="icon-ltr" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.015c0 1.766.461 3.49 1.337 5.008L2 22l5.109-1.34a9.97 9.97 0 0 0 4.922 1.292h.004c5.522 0 10.015-4.493 10.015-10.016C22.05 6.413 17.554 2 12.031 2zm0 18.268h-.003a8.293 8.293 0 0 1-4.229-1.158l-.303-.18-3.031.795.809-2.956-.197-.314a8.267 8.267 0 0 1-1.268-4.44c0-4.573 3.72-8.294 8.295-8.294 2.215 0 4.297.864 5.863 2.431a8.241 8.241 0 0 1 2.426 5.867c-.002 4.574-3.722 8.249-8.362 8.249zm4.549-6.212c-.249-.125-1.474-.727-1.703-.81-.228-.083-.395-.125-.561.125-.166.249-.644.81-.789.976-.145.166-.291.187-.54.062-.249-.125-1.052-.388-2.004-1.237-.741-.661-1.241-1.477-1.386-1.726-.145-.249-.015-.384.11-.508.112-.112.249-.291.374-.436.125-.145.166-.249.249-.415.083-.166.042-.312-.021-.436-.062-.125-.561-1.352-.769-1.851-.202-.486-.408-.42-.561-.428-.145-.007-.312-.009-.478-.009-.166 0-.436.062-.665.312-.228.249-.872.852-.872 2.078s.893 2.411 1.018 2.577c.125.166 1.758 2.684 4.259 3.764.595.257 1.059.41 1.421.525.597.19 1.141.163 1.571.099.479-.072 1.474-.603 1.682-1.185.208-.582.208-1.081.145-1.185-.062-.104-.228-.166-.478-.291z"/>
+                  </svg>
+                </span>
+                <span data-i18n="common.whatsapp">تواصل عبر واتساب</span>
+              </span>
+              <bdi dir="ltr" class="btn-whatsapp-phone latin-num">+963 997 804 468</bdi>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         9. FAQ Accordion (#faq)
+         ==================================================================== -->
+    <section id="faq" class="section-canvas">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <div class="section-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="faq.eyebrow">إجابات واضحة ومباشرة</span>
+          </div>
+          <h2 class="section-title" data-i18n="faq.title">الأسئلة الشائعة</h2>
+          <p class="section-lead" data-i18n="faq.lead">
+            أبرز الاستفسارات حول التشغيل بدون إنترنت، حفظ صور الآيفون، الاستلام في الخلفية، التوافق مع ويندوز وأندرويد، وسلامة الملفات.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-a1">
+              <span data-i18n="faq.1.q">هل يعمل <bdi dir="ltr" class="latin-inline">ShareDone</bdi> فعلاً بدون إنترنت؟</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div id="faq-a1" class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p class="faq-answer" data-i18n="faq.1.a">
+                  نعم بالكامل. يكفي وجود الأجهزة على نفس شبكة الواي فاي المحلية (حتى لو كان الراوتر مفصولاً عن الإنترنت) أو الربط مباشرة عبر «نقطة الاتصال» من هاتفك أو من الكمبيوتر؛ لا يستهلك التطبيق بايتاً واحداً من رصيد الإنترنت.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a2">
+              <span data-i18n="faq.2.q">كيف أحفظ الصور والفيديوهات على الآيفون والآيباد دون تثبيت تطبيق؟</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div id="faq-a2" class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p class="faq-answer" data-i18n="faq.2.a">
+                  افتح تبويب «آيفون وآيباد» على أندرويد أو ويندوز لتظهر شاشة رمزي <bdi dir="ltr" class="latin-inline">QR</bdi> معاً: امسح الرمز ① للانضمام لنقطة الاتصال ثم الرمز ② لفتح <bdi dir="ltr" class="latin-inline">ShareDone</bdi> في <bdi dir="ltr" class="latin-inline">Safari</bdi>. ستجد بجانب كل صورة وفيديو زر «حفظ في الصور» بالإضافة إلى زر «تنزيل الكل (<bdi dir="ltr" class="latin-inline">ZIP</bdi>)».
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a3">
+              <span data-i18n="faq.3.q">ما هي إصدارات ويندوز المدعومة؟</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div id="faq-a3" class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p class="faq-answer" data-i18n="faq.3.a">
+                  تعمل النسخة المحمولة <bdi dir="ltr" class="mono-code">ShareDone_1.0.0_x64.exe</bdi> على أنظمة <bdi dir="ltr" class="latin-inline">Windows 7 SP1</bdi> و<bdi dir="ltr" class="latin-inline">Windows 8.1</bdi> و<bdi dir="ltr" class="latin-inline">Windows 10</bdi> و<bdi dir="ltr" class="latin-inline">Windows 11</bdi> بمعمارية <bdi dir="ltr" class="latin-inline">64-bit</bdi> دون الحاجة لتثبيت حزم إضافية، ومفحوصة بـ <bdi dir="ltr" class="latin-inline">Microsoft Defender</bdi> دون أي تهديدات.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a4">
+              <span data-i18n="faq.4.q">هل يستقبل هاتف أندرويد من الكمبيوتر وهو في الخلفية؟</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div id="faq-a4" class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p class="faq-answer" data-i18n="faq.4.a">
+                  نعم. طالما كان الهاتف مقترناً بالكمبيوتر، تبقى خدمة الاتصال النشطة جاهزة للاستلام حتى على الشاشة الرئيسية أو في الخلفية ويظهر إشعار فوري باسم الكمبيوتر وتقدم النقل. يدعم التطبيق <bdi dir="ltr" class="latin-inline">Android 5.0</bdi> حتى <bdi dir="ltr" class="latin-inline">Android 15</bdi>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a5">
+              <span data-i18n="faq.5.q">ماذا يحدث إذا انقطع الواي فاي أثناء نقل ملف ضخم؟</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div id="faq-a5" class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p class="faq-answer" data-i18n="faq.5.a">
+                  يحتفظ <bdi dir="ltr" class="latin-inline">ShareDone</bdi> بكل الأجزاء التي وصلت بالفعل، وفور عودة الشبكة يظهر «جارٍ الاستئناف…» ليكمل النقل تلقائياً من آخر نقطة توقّف، ثم يفحص بصمة <bdi dir="ltr" class="latin-inline">SHA-256</bdi> للتأكد من سلامة الملف بالكامل.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a6">
+              <span data-i18n="faq.6.q">هل يجمع التطبيق بيانات أو يرفع ملفاتي إلى خوادم خارجية؟</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div id="faq-a6" class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p class="faq-answer" data-i18n="faq.6.a">
+                  إطلاقاً. جميع الملفات والنصوص تنتقل مباشرة بين أجهزتك داخل الشبكة المحلية فقط. لا توجد سحابة، ولا تسجيل دخول، ولا أدوات تتبّع، ولا إعلانات داخل التطبيق.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       10. Executive Footer & Developer Credit
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="#top" class="brand-lockup" aria-label="العودة إلى الأعلى" data-i18n-aria="footer.topAria">
+            <img
+              class="brand-lockup__mark"
+              src="./assets/brand/logo-dark.svg"
+              data-brand-logo
+              alt=""
+              width="36"
+              height="36">
+            <span class="brand-lockup__text">
+              <bdi dir="ltr" class="brand-lockup__name latin-brand">Share<span class="brand-lockup__done">Done</span></bdi>
+              <span class="brand-lockup__sub" data-i18n="brand.sub">نقل ملفات بدون إنترنت</span>
+            </span>
+          </a>
+          <p class="footer-tagline" data-i18n="footer.tagline">
+            أداة نقل ملفات محلية فورية وآمنة بين أندرويد وويندوز وآيفون — تعمل عبر الواي فاي أو نقطة الاتصال دون إنترنت ودون إعلانات.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-col-title" data-i18n="footer.sections">أقسام الموقع</h2>
+          <ul class="footer-links">
+            <li><a href="#features" data-i18n="nav.features">المزايا</a></li>
+            <li><a href="#showcase" data-i18n="nav.showcase">الواجهات</a></li>
+            <li><a href="#how-it-works" data-i18n="nav.how">طريقة الاستخدام</a></li>
+            <li><a href="#security" data-i18n="nav.security">الأمان</a></li>
+            <li><a href="#download" data-i18n="nav.download">التحميل</a></li>
+            <li><a href="#troubleshooting" data-i18n="nav.trouble">حل المشاكل</a></li>
+            <li><a href="#faq" data-i18n="nav.faq">الأسئلة الشائعة</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact-card">
+          <h2 class="footer-col-title" data-i18n="footer.contactTitle">التواصل والدعم المباشر</h2>
+          <p data-i18n="footer.contactDesc">للاستفسارات، الملاحظات، أو إرسال تقرير التشخيص، تواصل مباشرة مع المطوّر عبر واتساب.</p>
+          <a
+            href="https://wa.me/963997804468"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-whatsapp"
+            aria-label="تواصل عبر واتساب على الرقم +963 997 804 468"
+            data-i18n-aria="footer.waAria">
+            <span class="wa-main">
+              <span class="wa-badge" aria-hidden="true">
+                <svg class="icon-ltr" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.015c0 1.766.461 3.49 1.337 5.008L2 22l5.109-1.34a9.97 9.97 0 0 0 4.922 1.292h.004c5.522 0 10.015-4.493 10.015-10.016C22.05 6.413 17.554 2 12.031 2zm0 18.268h-.003a8.293 8.293 0 0 1-4.229-1.158l-.303-.18-3.031.795.809-2.956-.197-.314a8.267 8.267 0 0 1-1.268-4.44c0-4.573 3.72-8.294 8.295-8.294 2.215 0 4.297.864 5.863 2.431a8.241 8.241 0 0 1 2.426 5.867c-.002 4.574-3.722 8.249-8.362 8.249zm4.549-6.212c-.249-.125-1.474-.727-1.703-.81-.228-.083-.395-.125-.561.125-.166.249-.644.81-.789.976-.145.166-.291.187-.54.062-.249-.125-1.052-.388-2.004-1.237-.741-.661-1.241-1.477-1.386-1.726-.145-.249-.015-.384.11-.508.112-.112.249-.291.374-.436.125-.145.166-.249.249-.415.083-.166.042-.312-.021-.436-.062-.125-.561-1.352-.769-1.851-.202-.486-.408-.42-.561-.428-.145-.007-.312-.009-.478-.009-.166 0-.436.062-.665.312-.228.249-.872.852-.872 2.078s.893 2.411 1.018 2.577c.125.166 1.758 2.684 4.259 3.764.595.257 1.059.41 1.421.525.597.19 1.141.163 1.571.099.479-.072 1.474-.603 1.682-1.185.208-.582.208-1.081.145-1.185-.062-.104-.228-.166-.478-.291z"/>
+                </svg>
+              </span>
+              <span data-i18n="common.whatsapp">تواصل عبر واتساب</span>
+            </span>
+            <bdi dir="ltr" class="btn-whatsapp-phone latin-num">+963 997 804 468</bdi>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-credits">
+          <span data-i18n="footer.credit">برمجة وتصميم: داني هيثم البيطار</span>
+        </div>
+        <div><bdi dir="ltr" class="latin-inline">© 2026 ShareDone</bdi></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       Accessible Lightbox Modal
+       ====================================================================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightbox-caption">
+    <div class="lightbox__dialog">
+      <div class="lightbox__bar">
+        <h2 id="lightbox-caption" class="lightbox__caption" data-i18n="lightbox.default">معاينة مكبّرة</h2>
+        <button id="lightbox-close" type="button" class="lightbox__close" aria-label="إغلاق المعاينة" data-i18n-aria="lightbox.closeAria">
+          <svg class="icon-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox__body">
+        <img id="lightbox-img" class="lightbox__img" src="./assets/screens/desktop-dark-ar.png" alt="معاينة مكبّرة">
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/js/main.js" defer></script>
+</body>
+</html>

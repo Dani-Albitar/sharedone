@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" role="img" aria-label="ShareDone">
+  <title>ShareDone</title>
+  <rect x="9" y="9" width="494" height="494" rx="116" fill="#F5F6F1" stroke="#C9CEBF" stroke-width="18" />
+  <g transform="translate(256 256) scale(0.90) translate(-256.1 -256)">
+    <path d="M 133 118 L 272 118 A 138 138 0 0 1 272 394 L 212 394 L 247.1 349.5 L 272 349.5 A 93.5 93.5 0 0 0 272 162.5 L 177.5 162.5 L 177.5 176 A 32 32 0 0 0 184.4 195.8 L 213.6 232.9 L 185.3 268.8 L 149.4 223.4 A 76.5 76.5 0 0 1 133 176 Z" fill="#10120D" />
+    <path d="M 178 394 L 102.2 297.8 L 137.1 270.2 L 178 322 L 270.2 205 L 326.9 205 Z" fill="#3D6100" />
+  </g>
+</svg>
