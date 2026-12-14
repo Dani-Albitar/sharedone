@@ -13,22 +13,22 @@
 
   var DEFAULT_RELEASE_META = {
     version: '1.0.0',
-    androidVersionCode: 10001,
+    androidVersionCode: 10002,
     defenderClean: true,
     android: {
       fileName: 'ShareDone_1.0.0.apk',
       minOs: 'Android 5.0 - 15',
-      sizeBytes: 2749192,
-      sizeLabel: '2.62 MB',
-      sha256: '48122f33eabefa0632a670f8f7f6c6a7ac7bbe92da9b1f626df7496de81356e8',
+      sizeBytes: 2792897,
+      sizeLabel: '2.66 MB',
+      sha256: '1a28105a96edfec4fc3218488a951413c11edcd881f646554362876d0685bb5f',
       downloadUrl: 'downloads/ShareDone_1.0.0.apk'
     },
     windows: {
       fileName: 'ShareDone_1.0.0_x64.exe',
       minOs: 'Windows 7 SP1 - 11 (x64)',
-      sizeBytes: 8095232,
-      sizeLabel: '7.72 MB',
-      sha256: '40e29f2807d041973537f228efdb6808f732e8de2a1b3aaaa592237b8c20aff6',
+      sizeBytes: 8207872,
+      sizeLabel: '7.83 MB',
+      sha256: '8b4fd302731f06e549ff98a376a1238f607fb762ccfbe2ac3cefecbcdce980ec',
       downloadUrl: 'downloads/ShareDone_1.0.0_x64.exe'
     }
   };
@@ -214,7 +214,7 @@
     'dl.title': 'Download [[latin:ShareDone]] Version [[version]]',
     'dl.lead': 'Clean, verified official builds served directly from this site with zero redirects or ads. For iPhone & iPad, no app download is needed — simply scan the two [[latin:QR]] codes from Android or Windows.',
     'dl.android.title': 'Android',
-    'dl.android.trust': 'Signed [[latin:RSA-4096]] Release · [[num:Build 10001]]',
+    'dl.android.trust': 'Signed [[latin:RSA-4096]] Release · [[num:Build 10002]]',
     'dl.android.copyAria': 'Copy Android APK SHA-256 checksum',
     'dl.windows.title': 'Windows',
     'dl.windows.trust': 'Single Portable EXE · [[latin:Microsoft Defender]] clean ([[num:0]] threats)',
