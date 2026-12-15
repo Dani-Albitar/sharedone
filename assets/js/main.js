@@ -13,22 +13,22 @@
 
   var DEFAULT_RELEASE_META = {
     version: '1.0.0',
-    androidVersionCode: 10002,
+    androidVersionCode: 10003,
     defenderClean: true,
     android: {
       fileName: 'ShareDone_1.0.0.apk',
       minOs: 'Android 5.0 - 15',
-      sizeBytes: 2792897,
-      sizeLabel: '2.66 MB',
-      sha256: '1a28105a96edfec4fc3218488a951413c11edcd881f646554362876d0685bb5f',
+      sizeBytes: 2821764,
+      sizeLabel: '2.69 MB',
+      sha256: 'fb95a53fc887b7aa3fa3d3a53acdbc32d52913a7b0c32e55cd8ccdf3cb9334fd',
       downloadUrl: 'downloads/ShareDone_1.0.0.apk'
     },
     windows: {
       fileName: 'ShareDone_1.0.0_x64.exe',
       minOs: 'Windows 7 SP1 - 11 (x64)',
-      sizeBytes: 8207872,
-      sizeLabel: '7.83 MB',
-      sha256: '8b4fd302731f06e549ff98a376a1238f607fb762ccfbe2ac3cefecbcdce980ec',
+      sizeBytes: 8303616,
+      sizeLabel: '7.92 MB',
+      sha256: '0d847ca98fa2c32205d49af9f59693b6a0237429eff4dbbf011175b6f0c3cf66',
       downloadUrl: 'downloads/ShareDone_1.0.0_x64.exe'
     }
   };
@@ -214,7 +214,7 @@
     'dl.title': 'Download [[latin:ShareDone]] Version [[version]]',
     'dl.lead': 'Clean, verified official builds served directly from this site with zero redirects or ads. For iPhone & iPad, no app download is needed — simply scan the two [[latin:QR]] codes from Android or Windows.',
     'dl.android.title': 'Android',
-    'dl.android.trust': 'Signed [[latin:RSA-4096]] Release · [[num:Build 10002]]',
+    'dl.android.trust': 'Signed [[latin:RSA-4096]] Release · [[num:Build 10003]]',
     'dl.android.copyAria': 'Copy Android APK SHA-256 checksum',
     'dl.windows.title': 'Windows',
     'dl.windows.trust': 'Single Portable EXE · [[latin:Microsoft Defender]] clean ([[num:0]] threats)',
@@ -298,6 +298,7 @@
 
   var arNodeCache = new WeakMap();
   var arAriaCache = new WeakMap();
+  var copyResetTimers = new WeakMap();
 
   function renderRichNodes(targetEl, templateStr) {
     while (targetEl.firstChild) {
@@ -389,11 +390,29 @@
     return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
   }
 
+  function resetCopyShaButtons() {
+    document.querySelectorAll('[data-copy-sha]').forEach(function (btn) {
+      var timer = copyResetTimers.get(btn);
+      if (timer) {
+        window.clearTimeout(timer);
+        copyResetTimers.delete(btn);
+      }
+      btn.classList.remove('is-copied');
+      var labelEl = btn.querySelector('[data-copy-label]');
+      if (labelEl) {
+        labelEl.textContent = currentLang === 'en' ? 'Copy' : 'نسخ';
+      }
+    });
+  }
+
   function applyLanguage(lang, options) {
     var normalized = lang === 'en' ? 'en' : 'ar';
     var isEn = normalized === 'en';
     var opts = options || {};
     currentLang = normalized;
+
+    // R2-WUI-13: Clear active is-copied timers/state before swapping i18n text
+    resetCopyShaButtons();
 
     document.documentElement.setAttribute('lang', normalized);
     document.documentElement.setAttribute('dir', isEn ? 'ltr' : 'rtl');
@@ -468,6 +487,16 @@
   }
 
   function initLanguage() {
+    // R2-WUI-13: Eagerly snapshot pristine Arabic [data-i18n] DOM before any user interaction
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      snapshotArabicElement(el);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      if (!arAriaCache.has(el)) {
+        arAriaCache.set(el, el.getAttribute('aria-label') || '');
+      }
+    });
+
     var initialLang = readSavedLang();
     if (initialLang === 'en') {
       applyLanguage('en', { announce: false });
@@ -841,9 +870,32 @@
       }
     });
 
+    var LIGHTBOX_FOCUSABLE =
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+      if (!modal.classList.contains('is-open')) return;
+      if (e.key === 'Escape') {
         closeLightbox();
+        return;
+      }
+      if (e.key === 'Tab') {
+        var focusables = Array.prototype.slice.call(modal.querySelectorAll(LIGHTBOX_FOCUSABLE));
+        if (!focusables.length) {
+          e.preventDefault();
+          return;
+        }
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !modal.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (document.activeElement === last || !modal.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     });
   }
@@ -910,27 +962,90 @@
     return clean.slice(0, 12) + '…' + clean.slice(-12);
   }
 
-  function copyTextToClipboard(text) {
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      return navigator.clipboard.writeText(text);
-    }
+  function fallbackCopyText(text) {
     return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('aria-hidden', 'true');
+      ta.contentEditable = 'true';
+      ta.readOnly = false;
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.width = '1px';
+      ta.style.height = '1px';
+      ta.style.padding = '0';
+      ta.style.border = '0';
+      ta.style.outline = 'none';
+      ta.style.boxShadow = 'none';
+      ta.style.background = 'transparent';
+      ta.style.opacity = '0.01';
+      ta.style.fontSize = '16px';
+      var prevX = window.scrollX || 0;
+      var prevY = window.scrollY || 0;
+      document.body.appendChild(ta);
+
+      var sel = window.getSelection ? window.getSelection() : null;
+      var savedRange = sel && sel.rangeCount > 0 ? sel.getRangeAt(0) : null;
+
       try {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
+        ta.focus({ preventScroll: true });
         ta.select();
-        var ok = document.execCommand('copy');
-        document.body.removeChild(ta);
+        if (typeof document.createRange === 'function' && sel) {
+          var range = document.createRange();
+          range.selectNodeContents(ta);
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+        if (typeof ta.setSelectionRange === 'function') {
+          ta.setSelectionRange(0, text.length);
+        }
+        var ok = Boolean(document.execCommand && document.execCommand('copy'));
         if (ok) resolve();
         else reject(new Error('copy failed'));
       } catch (err) {
         reject(err);
+      } finally {
+        ta.readOnly = true;
+        ta.contentEditable = 'false';
+        // R2-WUI-08: Blur before removing & restore scroll position if WebKit jumped on focus()
+        try {
+          ta.blur();
+        } catch (blurErr) {
+          // ignore blur errors
+        }
+        if (ta.parentNode) {
+          ta.parentNode.removeChild(ta);
+        }
+        if (sel) {
+          try {
+            sel.removeAllRanges();
+            if (savedRange) sel.addRange(savedRange);
+          } catch (restoreErr) {
+            // ignore selection restore errors
+          }
+        }
+        if (
+          typeof window.scrollTo === 'function' &&
+          ((window.scrollX || 0) !== prevX || (window.scrollY || 0) !== prevY)
+        ) {
+          try {
+            window.scrollTo(prevX, prevY);
+          } catch (scrollErr) {
+            // ignore scroll restore errors
+          }
+        }
       }
     });
+  }
+
+  function copyTextToClipboard(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).catch(function () {
+        return fallbackCopyText(text);
+      });
+    }
+    return fallbackCopyText(text);
   }
 
   function hydratePlatform(platformKey, rawData, fallbackData) {
@@ -1015,13 +1130,25 @@
                 : 'تم نسخ بصمة التحقق SHA-256.';
             }
 
-            window.setTimeout(function () {
+            var prevTimer = copyResetTimers.get(btn);
+            if (prevTimer) {
+              window.clearTimeout(prevTimer);
+            }
+            var timer = window.setTimeout(function () {
+              copyResetTimers.delete(btn);
               btn.classList.remove('is-copied');
               if (labelEl) labelEl.textContent = currentLang === 'en' ? 'Copy' : 'نسخ';
             }, 2200);
+            copyResetTimers.set(btn, timer);
           })
           .catch(function () {
-            // Clipboard permission denied — keep UI stable
+            var isEn = currentLang === 'en';
+            var liveRegion = document.getElementById('site-live-region');
+            if (liveRegion) {
+              liveRegion.textContent = isEn
+                ? 'Could not copy SHA-256 checksum — select and copy manually.'
+                : 'تعذّر نسخ بصمة التحقق SHA-256 — حدد النص وانسخه يدوياً.';
+            }
           });
       });
     });

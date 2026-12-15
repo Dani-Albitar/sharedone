@@ -39,8 +39,8 @@
 
 | المنصة | الملف | الإصدار | التوافق | الحجم | الحالة | بصمة التحقق `SHA-256` |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **أندرويد (Android)** | [`ShareDone_1.0.0.apk`](./downloads/ShareDone_1.0.0.apk) | `1.0.0` (`versionCode 10002`) | `Android 5.0 - 15` (`minSdk 21`, `targetSdk 35`) | `2.66 MB` (`2,792,897` bytes) | نسخة رسمية موقّعة `RSA-4096` | `1a28105a96edfec4fc3218488a951413c11edcd881f646554362876d0685bb5f` |
-| **ويندوز (Windows)** | [`ShareDone_1.0.0_x64.exe`](./downloads/ShareDone_1.0.0_x64.exe) | `1.0.0` (`FileVersion 1.0.0.0`) | `Windows 7 SP1 / 8 / 10 / 11 (x64)` | `7.83 MB` (`8,207,872` bytes) | ملف محمول واحد · مفحوص بـ `Microsoft Defender` (`0 threats`) | `8b4fd302731f06e549ff98a376a1238f607fb762ccfbe2ac3cefecbcdce980ec` |
+| **أندرويد (Android)** | [`ShareDone_1.0.0.apk`](./downloads/ShareDone_1.0.0.apk) | `1.0.0` (`versionCode 10003`) | `Android 5.0 - 15` (`minSdk 21`, `targetSdk 35`) | `2.69 MB` (`2,821,764` bytes) | نسخة رسمية موقّعة `RSA-4096` | `fb95a53fc887b7aa3fa3d3a53acdbc32d52913a7b0c32e55cd8ccdf3cb9334fd` |
+| **ويندوز (Windows)** | [`ShareDone_1.0.0_x64.exe`](./downloads/ShareDone_1.0.0_x64.exe) | `1.0.0` (`FileVersion 1.0.0.0`) | `Windows 7 SP1 / 8 / 10 / 11 (x64)` | `7.92 MB` (`8,303,616` bytes) | ملف محمول واحد · مفحوص بـ `Microsoft Defender` (`0 threats`) | `0d847ca98fa2c32205d49af9f59693b6a0237429eff4dbbf011175b6f0c3cf66` |
 
 لآيفون وآيباد: لا تحتاج لتحميل أي تطبيق — افتح تبويب **آيفون وآيباد** على هاتف أندرويد أو جهاز ويندوز وامسح رمزي QR بكاميرا الآيفون.
 

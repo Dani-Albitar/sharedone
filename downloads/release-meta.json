@@ -1,20 +1,20 @@
 {
     "version":  "1.0.0",
-    "androidVersionCode":  10002,
+    "androidVersionCode":  10003,
     "defenderClean":  true,
     "releaseDate":  "2026-12-15",
-    "updatedAt":  "2026-12-14T22:45:00Z",
+    "updatedAt":  "2026-12-15T01:30:00Z",
     "android":  {
                     "fileName":  "ShareDone_1.0.0.apk",
                     "versionName":  "1.0.0",
-                    "versionCode":  10002,
+                    "versionCode":  10003,
                     "minSdk":  21,
                     "targetSdk":  35,
                     "minOs":  "Android 5.0 - 15",
                     "signing":  "RSA-4096 Release",
-                    "sizeBytes":  2792897,
-                    "sizeLabel":  "2.66 MB",
-                    "sha256":  "1a28105a96edfec4fc3218488a951413c11edcd881f646554362876d0685bb5f",
+                    "sizeBytes":  2821764,
+                    "sizeLabel":  "2.69 MB",
+                    "sha256":  "fb95a53fc887b7aa3fa3d3a53acdbc32d52913a7b0c32e55cd8ccdf3cb9334fd",
                     "downloadUrl":  "downloads/ShareDone_1.0.0.apk"
                 },
     "windows":  {
@@ -25,9 +25,9 @@
                     "portable":  true,
                     "defenderClean":  true,
                     "defenderThreats":  0,
-                    "sizeBytes":  8207872,
-                    "sizeLabel":  "7.83 MB",
-                    "sha256":  "8b4fd302731f06e549ff98a376a1238f607fb762ccfbe2ac3cefecbcdce980ec",
+                    "sizeBytes":  8303616,
+                    "sizeLabel":  "7.92 MB",
+                    "sha256":  "0d847ca98fa2c32205d49af9f59693b6a0237429eff4dbbf011175b6f0c3cf66",
                     "downloadUrl":  "downloads/ShareDone_1.0.0_x64.exe"
                 }
 }
